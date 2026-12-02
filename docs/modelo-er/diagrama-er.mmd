@@ -1,0 +1,66 @@
+erDiagram
+    direction LR
+    ROLES o|--o{ USERS : asigna
+    USERS ||--o{ STOCK_ENTRIES : registra
+    USERS ||--o{ SALES : registra
+    PRODUCTS ||--o{ STOCK_ENTRIES : recibe
+    PRODUCTS ||--o{ SALE_LINES : integra
+    SALES ||--|{ SALE_LINES : contiene
+
+    ROLES {
+        bigint id PK
+        varchar name UK
+        timestamp created_at
+        timestamp updated_at
+        timestamp deleted_at
+    }
+    USERS {
+        bigint id PK
+        bigint role_id FK
+        varchar name
+        varchar email UK
+        timestamp email_verified_at
+        varchar password
+        varchar remember_token
+        timestamp created_at
+        timestamp updated_at
+        timestamp deleted_at
+    }
+    PRODUCTS {
+        bigint id PK
+        varchar sku UK
+        varchar name
+        varchar description
+        integer price_cents
+        integer minimum_stock
+        bigint stock
+        timestamp created_at
+        timestamp updated_at
+        timestamp deleted_at
+    }
+    STOCK_ENTRIES {
+        bigint id PK
+        bigint product_id FK
+        bigint user_id FK
+        integer quantity
+        varchar note
+        timestamp created_at
+        timestamp updated_at
+    }
+    SALES {
+        bigint id PK
+        bigint user_id FK
+        varchar customer
+        bigint total_cents
+        timestamp created_at
+        timestamp updated_at
+    }
+    SALE_LINES {
+        bigint id PK
+        bigint sale_id FK
+        bigint product_id FK
+        integer quantity
+        integer unit_price_cents
+        timestamp created_at
+        timestamp updated_at
+    }

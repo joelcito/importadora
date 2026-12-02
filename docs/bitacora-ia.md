@@ -1,0 +1,32 @@
+# Bitácora de uso de IA
+
+## Herramientas y alcance
+
+Se usó OpenAI Codex (familia GPT-6, versión exacta sin exponer en esta sesión) como asistente para leer requisitos, editar el proyecto, generar borradores y ejecutar verificaciones. Se usaron Laravel Boost como guía del framework, Behave para ejecutar Gherkin, PostgreSQL para verificar SQL y Quasar para compilar. Estas últimas herramientas no generaron texto con IA. Los datos de ejemplo son ficticios.
+
+## Solicitudes principales
+
+| Entregable | Instrucción principal del estudiante, resumida |
+| --- | --- |
+| Implementación y PRD | Tomar el proyecto `compu` como referencia y limitarlo a productos, ingresos de stock, ventas e inventario. |
+| Historias y BDD | Cumplir el PDF de Segundo Parcial, incluyendo aceptación por historia y Gherkin ejecutable. |
+| ER, diccionario y SQL | Entregar la estructura del documento y modelar la misma base PostgreSQL del backend. |
+| Trazabilidad y README | Conectar requisitos, historias, entidades y escenarios. Preparar la entrega local para que el estudiante la suba. |
+
+## Incidencias observadas y correcciones
+
+| Deficiencia | Detección | Corrección |
+| --- | --- | --- |
+| Inicialmente se eligió el starter de Quasar por falta de enlace. | El estudiante indicó el repositorio exacto solicitado. | Se usó `pratik227/quasar-admin` y se integró la API en su formulario y su navegación. |
+| Se indicó abrir el frontend compilado desde Laravel cuando el estudiante quería el servidor Node. | El estudiante aclaró la separación entre frontend y backend. | Se documentaron arranques de dos procesos y la comunicación por proxy HTTP. |
+| El primer comando de arranque de Quasar supuso que npm estaba en PATH. | CMD del estudiante mostró que `npm.cmd` no se reconocía. | Se verificó una ruta explícita a Node y npm de Laragon y se incluyó el comando en el README. |
+| La primera prueba de los scripts en una sola conexión perdió el esquema activo. | PostgreSQL indicó que la tabla de roles no existía al iniciar la carga, aunque el DDL ya había creado las tablas. | Se fijó el esquema público y se repitió la importación en una base nueva. |
+| Un paso de Behave confundió el signo arroba de un correo con una referencia a un identificador. | La prueba de crear un usuario falló antes de llamar a Laravel. | Se ajustó el patrón para distinguir los correos de las referencias y se ejecutó de nuevo toda la suite. |
+
+## Decisiones del estudiante
+
+- El estudiante sustituyó la sugerencia inicial de un starter oficial por Quasar Admin de Pratik Patel para mantener un panel administrativo concreto.
+- El estudiante pidió la ejecución independiente del frontend en Node y del backend en Laravel para que la API sea el punto de integración.
+- El estudiante reservó la subida al repositorio, de modo que el trabajo del asistente termina con artefactos locales revisables.
+
+La revisión y defensa final de estos documentos corresponde al estudiante.

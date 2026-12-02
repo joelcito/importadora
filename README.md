@@ -1,0 +1,81 @@
+# Importadora
+
+Sistema académico de catálogo, entradas de stock, ventas e inventario para un comercio de equipos y accesorios. El frontend usa el template [Quasar Admin de Pratik Patel](https://github.com/pratik227/quasar-admin), con su licencia MIT en `frontend-app/LICENSE.md`. Laravel administra la API y PostgreSQL persiste los datos.
+
+**Integrante (modalidad individual)** Joel Flores Quispe (código de estudiante pendiente).
+**Curso** Taller de Sistemas III · Segundo Parcial · Universidad Boliviana de Informática.
+
+## Estructura
+
+| Ruta | Contenido |
+| --- | --- |
+| `app/`, `routes/`, `database/migrations/` | Backend Laravel. |
+| `frontend-app/` | Proyecto Quasar independiente, con su propio `package.json` y archivo de dependencias bloqueadas. |
+| [docs/PRD.md](docs/PRD.md) | Requisitos y alcance. |
+| [docs/historias-usuario.md](docs/historias-usuario.md) | 16 historias y criterios de aceptación. |
+| [docs/modelo-er/](docs/modelo-er/) | Diagrama en PNG, fuente Mermaid y diccionario. |
+| [docs/trazabilidad.md](docs/trazabilidad.md) | Relación entre requisitos, historias, entidades y escenarios. |
+| [docs/bitacora-ia.md](docs/bitacora-ia.md) | Uso y revisión de IA. |
+| `database/schema.sql`, `database/seed.sql` | PostgreSQL 17.7 y datos de demostración. |
+| `features/` | Gherkin en español y pasos de Behave. |
+
+## Inicio local
+
+Requisitos: PHP 8.3 con Composer y extensiones PDO PostgreSQL y SQLite, PostgreSQL 17 y Node 22.22 o posterior dentro de la rama 22.
+
+### Backend Laravel · terminal 1
+
+```cmd
+cd /d C:\laragon\www\importadora
+composer install
+copy .env.example .env
+php artisan key:generate
+```
+
+Los comandos `copy` y `key:generate` son para instalaciones nuevas. Si el archivo `.env` ya existe, consérvalo. Crea una base PostgreSQL vacía, configura `DB_DATABASE`, `DB_USERNAME` y `DB_PASSWORD` en `.env` y define `ADMIN_EMAIL` y `ADMIN_PASSWORD` para el seeder. Mantén PostgreSQL activo.
+
+```cmd
+php artisan migrate --seed
+php artisan serve --host=127.0.0.1 --port=8000
+```
+
+### Frontend Quasar · terminal 2
+
+```cmd
+cd /d C:\laragon\www\importadora\frontend-app
+npm ci
+npm run dev -- --hostname localhost --port 9000
+```
+
+Si en esta computadora CMD indica que npm no está en PATH, usa las instalaciones de Laragon y Node de esta sesión.
+
+```cmd
+set "PATH=%TEMP%\importadora-node\node_modules\node\bin;C:\laragon\bin\nodejs\node-v22;%PATH%"
+node "C:\laragon\bin\nodejs\node-v22\node_modules\npm\bin\npm-cli.js" ci
+node "C:\laragon\bin\nodejs\node-v22\node_modules\npm\bin\npm-cli.js" run dev -- --hostname localhost --port 9000
+```
+
+Abre [el login de Quasar](http://localhost:9000/#/login). El servidor Node reenvía `/api/v1` a Laravel en `127.0.0.1:8000`. La variable opcional `IMPORTADORA_API_URL` permite cambiar el destino del proxy. Para un despliegue separado, compila con `npm run build`, sirve `frontend-app/dist/spa` y configura el proxy de `/api` en el mismo origen público que el frontend para conservar sesiones y protección CSRF.
+
+### Base de demostración con SQL
+
+Como alternativa a las migraciones iniciales, ejecuta los dos archivos en una base PostgreSQL **vacía**. Utiliza un nombre de base de demostración y configura Laravel para apuntar a ella.
+
+```cmd
+createdb -h localhost -U postgres importadora_demo
+psql -h localhost -U postgres -d importadora_demo -v ON_ERROR_STOP=1 -f database/schema.sql -f database/seed.sql
+```
+
+Los datos SQL son ficticios. La cuenta de esa base de demostración es `demo@example.test` con clave `Demostracion2026!`. Su hash se guarda en la semilla. La base habitual utiliza la cuenta configurada en su propio `.env`.
+
+### Verificación
+
+```cmd
+php artisan test --compact
+python -m pip install -r features/requirements.txt
+python -m behave features
+```
+
+Behave levanta un servidor PHP con una base SQLite temporal por escenario. La importación SQL se verifica aparte en PostgreSQL para cubrir las restricciones específicas del motor.
+
+Desde el panel, el recorrido de demostración es **Productos → Entradas → Ventas → Inventario**. Crea un producto, registra 10 unidades, vende 3 y busca el saldo de 7 y ambos movimientos. Intenta vender 8 unidades del mismo producto para comprobar el rechazo y la conservación del saldo.
