@@ -148,7 +148,7 @@ export default defineComponent({
        * is indistinguishable from a destination. Their children come through
        * flattened, so nothing is lost.
        */
-      return this.mode === 'collapsed' ? flattenDestinations(navigation) : navigation
+      return this.mode === 'collapsed' ? flattenDestinations(navigation.value) : navigation.value
     }
   },
 

@@ -13,7 +13,7 @@ import { api } from '@/api.js'
 const product = defineModel({ default: null })
 const options = ref([])
 const error = ref('')
-const label = item => item ? item.sku + ' · ' + item.name + ' (' + item.stock + ')' : ''
+const label = item => item ? item.sku + ' · ' + item.name + (item.requires_serial ? ' · con serie' : '') : ''
 
 async function filter (text, update) {
   try {

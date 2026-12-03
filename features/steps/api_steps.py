@@ -130,3 +130,7 @@ def expect_inventory(context, sku, quantity):
     status, result = request(context, "GET", f"inventory/{context.ids[sku]}")
     assert status == 200, result
     assert result["product"]["stock"] == quantity, result
+
+@then('guardo "{path}" como "{name}"')
+def save_field(context, path, name):
+    context.ids[name] = field(context.result, path)

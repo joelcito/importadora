@@ -26,7 +26,7 @@ class SessionController extends Controller
 
         $credentials['email'] = strtolower($credentials['email']);
 
-        if (! Auth::attempt($credentials) || ! $request->user()->isAdministrator()) {
+        if (! Auth::attempt($credentials) || ! $request->user()->can('access-panel')) {
             Auth::logout();
 
             throw ValidationException::withMessages(['email' => 'Las credenciales no permiten acceder al panel.']);

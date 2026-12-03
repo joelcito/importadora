@@ -30,3 +30,9 @@ Se usó OpenAI Codex (familia GPT-6, versión exacta sin exponer en esta sesión
 - El estudiante reservó la subida al repositorio, de modo que el trabajo del asistente termina con artefactos locales revisables.
 
 La revisión y defensa final de estos documentos corresponde al estudiante.
+
+## Revisión contra el PRD presentado
+
+El estudiante solicitó recuperar los módulos del documento original v0.3 de Importadora Click. El primer alcance de cuatro módulos ya no cubría sucursales, clientes, categorías, series, permisos operativos, recibos, facturación y reportes. Se detectó al comparar los 21 requisitos originales con las rutas y pantallas. Se ampliaron la aplicación, el modelo y las pruebas usando los identificadores FR originales.
+
+Se mantuvieron Quasar, Laravel y PostgreSQL por la decisión previa de separar frontend y backend. La confirmación fiscal se verificó mediante un proveedor simulado. La configuración y homologación ante el servicio real siguen pendientes.

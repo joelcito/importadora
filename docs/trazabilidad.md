@@ -1,32 +1,27 @@
-# Trazabilidad
+# Trazabilidad con el PRD presentado
 
-| Requisito | Historia | Entidades involucradas | Escenario principal |
-| --- | --- | --- | --- |
-| RF-01 | HU-01 | Usuario, Rol | `acceso.feature` · «Inicio de sesión válido» |
-| RF-02 | HU-02 | Usuario, Rol | `acceso.feature` · «Consulta sin sesión» |
-| RF-03 | HU-03 | Usuario | `acceso.feature` · «Cerrar una sesión activa» |
-| RF-04 | HU-04 | Producto | `productos.feature` · «Alta de un producto» |
-| RF-05 | HU-05 | Producto | `productos.feature` · «Búsqueda por SKU o nombre» |
-| RF-06 | HU-06 | Producto | `productos.feature` · «Editar los datos de un producto» |
-| RF-07 | HU-07 | Producto | `productos.feature` · «SKU duplicado sin distinguir mayúsculas» |
-| RF-08 | HU-08 | Producto | `productos.feature` · «Archivar y restaurar un producto sin stock» |
-| RF-09 | HU-09 | Usuario, Producto, Entrada de stock | `inventario.feature` · «Registrar una entrada de unidades» |
-| RF-10 | HU-10 | Producto, Entrada de stock | `inventario.feature` · «Rechazar cantidades inválidas» |
-| RF-11 | HU-11 | Usuario, Producto, Venta, Línea de venta | `ventas.feature` · «Venta de dos productos» |
-| RF-12 | HU-12 | Producto, Venta, Línea de venta | `ventas.feature` · «La falta de stock rechaza la venta completa» |
-| RF-13 | HU-13 | Venta, Línea de venta, Producto | `ventas.feature` · «Consultar detalle con precio histórico» |
-| RF-14 | HU-14 | Producto | `inventario.feature` · «Filtrar productos en el mínimo» |
-| RF-15 | HU-15 | Producto, Entrada de stock, Venta, Línea de venta | `inventario.feature` · «Consultar entradas y salidas de un producto» |
-| RF-16 | HU-16 | Usuario, Rol | `acceso.feature` · «Crear un rol y un usuario asociado» |
+| Requisito original | Funcionalidad | Historias | Entidades | Verificación |
+| --- | --- | --- | --- | --- |
+| FR-001 | Autenticación | HU-01, HU-02, HU-03 | Usuario, Rol | acceso.feature |
+| FR-002 | Gestión de usuarios | HU-16 | Usuario, Rol | acceso.feature |
+| FR-003 | Roles y permisos | HU-16, HU-27 | Usuario, Rol | ImportadoraClickTest |
+| FR-004 | Gestión de sucursales | HU-17 | Sucursal | importadora-click.feature |
+| FR-005 | Gestión de clientes | HU-18 | Cliente, Venta | importadora-click.feature |
+| FR-006 | Gestión de categorías | HU-19 | Categoría, Producto | importadora-click.feature |
+| FR-007 | Gestión de productos | HU-04, HU-05, HU-06, HU-07, HU-08, HU-19 | Producto, Categoría | productos.feature |
+| FR-008 | Registro de unidades por serie | HU-20 | Unidad serializada, Entrada, Producto | importadora-click.feature |
+| FR-009 | Disponibilidad por número de serie | HU-21 | Unidad serializada, Sucursal | importadora-click.feature |
+| FR-010 | Stock independiente por sucursal | HU-22 | Existencia, Sucursal, Producto | importadora-click.feature |
+| FR-011 | Ingreso de stock | HU-09, HU-10, HU-20 | Entrada, Existencia, Sucursal | inventario.feature; importadora-click.feature |
+| FR-012 | Movimientos de inventario | HU-15 | Entrada, Venta, Línea de venta | inventario.feature |
+| FR-013 | Registro de ventas | HU-11, HU-12, HU-18 | Venta, Cliente, Sucursal | ventas.feature |
+| FR-014 | Detalle de venta | HU-11, HU-13 | Venta, Línea de venta | ventas.feature |
+| FR-015 | Venta por número de serie | HU-23 | Unidad serializada, Línea de venta | importadora-click.feature |
+| FR-016 | Descuento de existencias | HU-11, HU-12, HU-22, HU-23 | Existencia, Venta, Sucursal | ventas.feature; importadora-click.feature |
+| FR-017 | Generación de recibo | HU-24 | Recibo, Venta | importadora-click.feature |
+| FR-018 | Emisión de factura | HU-25 | Factura, Venta, Cliente | importadora-click.feature; ImportadoraClickTest |
+| FR-019 | Historial de ventas | HU-13 | Venta, Sucursal | ventas.feature |
+| FR-020 | Consulta del detalle de una venta | HU-13, HU-23 | Venta, Línea de venta, Unidad serializada | ventas.feature; importadora-click.feature |
+| FR-021 | Reportes | HU-26 | Sucursal, Venta, Entrada | importadora-click.feature |
 
-## Requisitos transversales
-
-| Requisito | Evidencia o criterio pendiente |
-| --- | --- |
-| RNF-01 | `acceso.feature`, validación CSRF en cliente HTTP y hash del seeder de Laravel. |
-| RNF-02 | Paginación de catálogo, ventas y detalle de existencias. La medición de p95 se define en el PRD. |
-| RNF-03 | Inicio independiente en README y persistencia de operaciones en PostgreSQL. |
-| RNF-04 | Etiquetas, retroalimentación y navegación en Quasar Admin. |
-| RNF-05 | `inventario.feature`, `ventas.feature`, restricciones de `database/schema.sql` y bloqueo de filas en Laravel. |
-
-Las tablas técnicas de Laravel soportan la autenticación (RF-01 a RF-03) y la operación del framework (RNF-03). El diccionario distingue esas tablas de las seis entidades del dominio.
+Los escenarios en `features/` identifican sus historias mediante etiquetas `@HU-xx`. La prueba de facturación simula al servicio autorizado y verifica una transición a aceptada con CUF y código de recepción. La emisión real queda pendiente de homologación y configuración.

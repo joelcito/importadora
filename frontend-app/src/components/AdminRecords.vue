@@ -34,6 +34,7 @@
               <q-select v-model="form.role_id" outlined label="Rol" :options="roles" option-value="id" option-label="name"
                 emit-value map-options :disable="form.id === account.id" :rules="[value => !!value || 'Selecciona un rol']" />
             </template>
+            <q-option-group v-if="!users" v-model="form.permissions" :options="permissions" type="checkbox" aria-label="Permisos" />
           </q-card-section>
           <q-card-actions align="right">
             <q-btn flat label="Cancelar" v-close-popup :disable="saving" />
@@ -91,6 +92,16 @@ const editor = ref(false)
 const confirmation = ref(false)
 const selected = ref(null)
 const form = reactive({})
+const permissions = [
+  { value: 'manage-administration', label: 'Administrar usuarios y roles' },
+  { value: 'manage-catalog', label: 'Administrar sucursales, categorías y productos' },
+  { value: 'manage-customers', label: 'Administrar clientes' },
+  { value: 'view-inventory', label: 'Consultar inventario' },
+  { value: 'receive-stock', label: 'Registrar entradas' },
+  { value: 'sell', label: 'Registrar ventas y generar recibos' },
+  { value: 'invoice', label: 'Gestionar facturación' },
+  { value: 'view-reports', label: 'Consultar reportes' },
+]
 let requestNumber = 0
 
 watch(archived, () => { page.value = 1 }, { flush: 'sync' })
@@ -118,7 +129,7 @@ async function load() {
 
 async function edit(row) {
   dialogError.value = ''
-  Object.assign(form, { id: row?.id, name: row?.name ?? '', email: row?.email ?? '', password: '', role_id: row?.role_id ?? null })
+  Object.assign(form, { id: row?.id, name: row?.name ?? '', email: row?.email ?? '', password: '', role_id: row?.role_id ?? null, permissions: [...(row?.permissions ?? [])] })
   if (users.value) {
     try {
       const options = []
@@ -146,7 +157,7 @@ function confirm(row) {
 
 async function save() {
   const { id, name, email, password, role_id } = form
-  const body = users.value ? { name, email, password, role_id } : { name }
+  const body = users.value ? { name, email, password, role_id } : { name, permissions: form.permissions }
   await submit(id ? `${props.section}/${id}` : props.section, id ? 'PATCH' : 'POST', body)
 }
 
@@ -175,4 +186,3 @@ async function submit(path, method, body) {
 h1 { font-size: 2rem; line-height: 1.25; font-weight: 700; margin: 0; }
 .dialog-card { width: min(460px, 100%); }
 </style>
-

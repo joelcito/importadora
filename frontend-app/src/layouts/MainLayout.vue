@@ -80,7 +80,7 @@
           <q-icon name="dashboard" size="22px" />
         </div>
         <div v-if="railMode === 'expanded'" class="md-brand__text">
-          <div class="md-title-small md-title-small--emphasized">Importadora</div>
+          <div class="md-title-small md-title-small--emphasized">Importadora Click</div>
 
         </div>
       </div>

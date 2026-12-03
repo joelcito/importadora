@@ -28,7 +28,7 @@
     <q-tab
       name="more"
       icon="more_horiz"
-      label="More"
+      label="Más"
       class="md-navbar__tab"
       @click="$emit('more')"
     />
@@ -36,7 +36,7 @@
 </template>
 
 <script>
-import { defineComponent } from 'vue'
+import { computed, defineComponent } from 'vue'
 
 import { primaryDestinations } from '@/config/navigation.js'
 
@@ -54,7 +54,7 @@ export default defineComponent({
 
   setup () {
     return {
-      destinations: primaryDestinations.slice(0, MAX_BAR_DESTINATIONS)
+      destinations: computed(() => primaryDestinations.value.slice(0, MAX_BAR_DESTINATIONS))
     }
   }
 })

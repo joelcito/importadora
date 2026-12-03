@@ -2,13 +2,14 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\RecordsAuditActors;
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Models\Concerns\SoftDeletesWithAuditActors;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
@@ -17,11 +18,20 @@ use Illuminate\Notifications\Notifiable;
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
-    use HasFactory, Notifiable, SoftDeletes;
+    use HasFactory, Notifiable, RecordsAuditActors, SoftDeletesWithAuditActors;
 
     public function role(): BelongsTo
     {
         return $this->belongsTo(Role::class);
+    }
+
+    public function panelPermissions(): array
+    {
+        if ($this->isAdministrator()) {
+            return Role::PERMISSIONS;
+        }
+
+        return array_values(array_intersect($this->role?->permissions ?? [], Role::PERMISSIONS));
     }
 
     public function isAdministrator(): bool

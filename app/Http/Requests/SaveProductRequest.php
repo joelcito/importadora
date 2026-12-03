@@ -27,6 +27,8 @@ class SaveProductRequest extends FormRequest
             'name' => ['required', 'string', 'max:160'],
             'description' => ['nullable', 'string', 'max:500'],
             'price_cents' => ['required', 'integer', 'between:1,10000000'],
+            'category_id' => ['nullable', 'integer', Rule::exists('categories', 'id')->withoutTrashed()],
+            'requires_serial' => ['sometimes', 'boolean'],
             'minimum_stock' => ['required', 'integer', 'between:0,100000'],
         ];
     }

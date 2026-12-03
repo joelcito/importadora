@@ -61,6 +61,8 @@ class RoleController extends Controller
         }
 
         return $request->validate([
+            'permissions' => ['sometimes', 'array', 'list', 'max:8'],
+            'permissions.*' => ['required', 'distinct', Rule::in(Role::PERMISSIONS)],
             'name' => ['required', 'string', 'max:255', Rule::notIn([Role::ADMINISTRATOR]), $unique],
         ]);
     }

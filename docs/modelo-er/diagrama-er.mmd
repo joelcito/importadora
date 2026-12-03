@@ -1,59 +1,136 @@
 erDiagram
     direction LR
-    ROLES o|--o{ USERS : asigna
+    ROLES o|--o{ USERS : autoriza
     USERS ||--o{ STOCK_ENTRIES : registra
     USERS ||--o{ SALES : registra
-    PRODUCTS ||--o{ STOCK_ENTRIES : recibe
+    CATEGORIES o|--o{ PRODUCTS : clasifica
+    CUSTOMERS o|--o{ SALES : compra
+    BRANCHES |o--o{ STOCK_ENTRIES : recibe
+    BRANCHES |o--o{ SALES : vende
+    BRANCHES ||--o{ BRANCH_STOCKS : mantiene
+    PRODUCTS ||--o{ BRANCH_STOCKS : almacena
+    PRODUCTS ||--o{ STOCK_ENTRIES : ingresa
     PRODUCTS ||--o{ SALE_LINES : integra
     SALES ||--|{ SALE_LINES : contiene
+    BRANCHES ||--o{ SERIAL_UNITS : ubica
+    PRODUCTS ||--o{ SERIAL_UNITS : identifica
+    STOCK_ENTRIES ||--o{ SERIAL_UNITS : recibe
+    SALE_LINES o|--o{ SERIAL_UNITS : vende
+    SALES ||--o| RECEIPTS : respalda
+    SALES ||--o| INVOICES : solicita
 
     ROLES {
         bigint id PK
         varchar name UK
+        json permissions
         timestamp created_at
         timestamp updated_at
-        timestamp deleted_at
+        bigint usuario_registro_id FK
+        bigint usuario_modificador_id FK
+        bigint usuario_eliminador_id FK
     }
     USERS {
         bigint id PK
         bigint role_id FK
-        varchar name
         varchar email UK
-        timestamp email_verified_at
+        varchar name
         varchar password
-        varchar remember_token
+        timestamp deleted_at
         timestamp created_at
         timestamp updated_at
+        bigint usuario_registro_id FK
+        bigint usuario_modificador_id FK
+        bigint usuario_eliminador_id FK
+    }
+    BRANCHES {
+        bigint id PK
+        varchar code UK
+        varchar name
+        varchar address
         timestamp deleted_at
+        timestamp created_at
+        timestamp updated_at
+        bigint usuario_registro_id FK
+        bigint usuario_modificador_id FK
+        bigint usuario_eliminador_id FK
+    }
+    CUSTOMERS {
+        bigint id PK
+        varchar name
+        varchar document UK
+        varchar email
+        varchar phone
+        timestamp deleted_at
+        timestamp created_at
+        timestamp updated_at
+        bigint usuario_registro_id FK
+        bigint usuario_modificador_id FK
+        bigint usuario_eliminador_id FK
+    }
+    CATEGORIES {
+        bigint id PK
+        varchar name UK
+        varchar description
+        timestamp deleted_at
+        timestamp created_at
+        timestamp updated_at
+        bigint usuario_registro_id FK
+        bigint usuario_modificador_id FK
+        bigint usuario_eliminador_id FK
     }
     PRODUCTS {
         bigint id PK
+        bigint category_id FK
         varchar sku UK
         varchar name
         varchar description
         integer price_cents
         integer minimum_stock
         bigint stock
+        boolean requires_serial
+        timestamp deleted_at
         timestamp created_at
         timestamp updated_at
-        timestamp deleted_at
+        bigint usuario_registro_id FK
+        bigint usuario_modificador_id FK
+        bigint usuario_eliminador_id FK
+    }
+    BRANCH_STOCKS {
+        bigint id PK
+        bigint branch_id FK
+        bigint product_id FK
+        bigint quantity
+        timestamp created_at
+        timestamp updated_at
+        bigint usuario_registro_id FK
+        bigint usuario_modificador_id FK
+        bigint usuario_eliminador_id FK
     }
     STOCK_ENTRIES {
         bigint id PK
         bigint product_id FK
         bigint user_id FK
+        bigint branch_id FK
         integer quantity
         varchar note
         timestamp created_at
         timestamp updated_at
+        bigint usuario_registro_id FK
+        bigint usuario_modificador_id FK
+        bigint usuario_eliminador_id FK
     }
     SALES {
         bigint id PK
         bigint user_id FK
+        bigint branch_id FK
+        bigint customer_id FK
         varchar customer
         bigint total_cents
         timestamp created_at
         timestamp updated_at
+        bigint usuario_registro_id FK
+        bigint usuario_modificador_id FK
+        bigint usuario_eliminador_id FK
     }
     SALE_LINES {
         bigint id PK
@@ -63,4 +140,43 @@ erDiagram
         integer unit_price_cents
         timestamp created_at
         timestamp updated_at
+        bigint usuario_registro_id FK
+        bigint usuario_modificador_id FK
+        bigint usuario_eliminador_id FK
+    }
+    SERIAL_UNITS {
+        bigint id PK
+        bigint branch_id FK
+        bigint product_id FK
+        bigint stock_entry_id FK
+        bigint sale_line_id FK
+        varchar serial UK
+        timestamp created_at
+        timestamp updated_at
+        bigint usuario_registro_id FK
+        bigint usuario_modificador_id FK
+        bigint usuario_eliminador_id FK
+    }
+    RECEIPTS {
+        bigint id PK
+        bigint sale_id FK,UK
+        json details
+        timestamp created_at
+        timestamp updated_at
+        bigint usuario_registro_id FK
+        bigint usuario_modificador_id FK
+        bigint usuario_eliminador_id FK
+    }
+    INVOICES {
+        bigint id PK
+        bigint sale_id FK,UK
+        varchar status
+        varchar cuf UK
+        varchar reception_code
+        varchar message
+        timestamp created_at
+        timestamp updated_at
+        bigint usuario_registro_id FK
+        bigint usuario_modificador_id FK
+        bigint usuario_eliminador_id FK
     }

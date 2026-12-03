@@ -1,6 +1,7 @@
 import { defineRouter } from '#q-app'
 import { createRouter, createMemoryHistory, createWebHistory, createWebHashHistory } from 'vue-router'
 import routes from './routes.js'
+import { canAccess, navigation } from '@/config/navigation.js'
 import { account, loadSession } from '@/session.js'
 
 /*
@@ -29,8 +30,9 @@ export default defineRouter(function (/* { store, ssrContext } */) {
 
   Router.beforeEach(async to => {
     if (!account.value) await loadSession()
-    if (to.name === 'login') return account.value ? { name: 'products' } : true
+    if (to.name === 'login') return account.value ? { name: navigation.value[0]?.name ?? 'products' } : true
     if (!account.value) return { name: 'login' }
+    if (to.meta.permission && !canAccess(to.meta.permission)) return { name: navigation.value[0].name }
   })
 
   return Router

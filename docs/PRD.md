@@ -1,77 +1,92 @@
-# PRD de Importadora
+# PRD · Importadora Click
 
-## Problema y objetivo
+**Proyecto.** Sistema web de gestión de ventas, inventario y facturación para Importadora Click.  
+**Referencia.** PRD original v0.3, octubre de 2026. Se conservan los identificadores FR y BR del documento presentado.  
+**Implementación.** Quasar Admin y Node.js para el frontend, Laravel 13 como API y PostgreSQL 17.7. Esta elección conserva la separación de proyectos solicitada para esta entrega. El PRD original describía Blade, Laravel 12 y MySQL.
 
-Un comercio de equipos y accesorios requiere saber qué productos tiene y cómo cambian sus existencias al recibir mercadería o vender. Actualmente esos movimientos pueden registrarse por separado, lo que dificulta detectar faltantes y conciliar el saldo. Importadora reúne catálogo, entradas, ventas e inventario en un panel.
+## Problema y objetivos
 
-## Objetivos e indicadores
+La empresa comercializa computadoras, equipos y accesorios. Debe saber cuántas unidades hay en cada establecimiento y qué equipos identificados por serie se vendieron a un cliente. El sistema centraliza sucursales, clientes, catálogo y operaciones para reducir faltantes, duplicidad de series y saldos inconsistentes.
 
-| Objetivo | Indicador y meta |
+| Indicador | Meta de aceptación |
 | --- | --- |
-| Conciliar el stock | El 100 % de los productos de la prueba cumple saldo = entradas − salidas. |
-| Evitar sobreventa | El 100 % de las solicitudes de venta con stock insuficiente se rechaza sin modificación parcial. |
-| Rastrear movimientos | El 100 % de las entradas y ventas guarda fecha y usuario responsable. |
-| Facilitar el uso | Completar el alta, la entrada y la venta desde el panel en 3 minutos durante la demostración. |
+| Independencia de inventario | Una entrada o venta confirmada modifica solo el saldo de la sucursal elegida. |
+| Integridad de venta | Cero registros parciales tras rechazar una línea por existencia o serie inválida. |
+| Trazabilidad de equipos | Una unidad vendida tiene una línea de venta y se excluye de búsquedas disponibles. |
+| Integridad fiscal | Una solicitud se marca aceptada solo con CUF y código de recepción confirmados por el servicio configurado. |
 
-Estas cifras son metas y criterios de prueba. El tiempo de operación requiere medición con la persona usuaria.
+## Actores y alcance
 
-## Actores
+- **Administrador** gestiona sucursales, catálogos, roles, usuarios y reportes.
+- **Vendedor** consulta clientes y series, registra ventas y genera recibos o solicita facturación según sus permisos.
+- **Encargado de inventario** registra entradas y consulta las existencias por sucursal.
+- **Cliente** se registra y se vincula a ventas. Su interacción con el sistema es indirecta.
+- **Impuestos Nacionales/SIAT** participa mediante el servicio fiscal autorizado cuando está configurado y validado.
 
-| Actor | Necesidad |
-| --- | --- |
-| Persona administradora del comercio | Acceder al panel, gestionar productos, ingresar stock, vender y revisar movimientos. |
-| Usuario registrado con otro rol | Contar con una identidad registrada. La primera versión reserva las operaciones a la administración. |
-
-## Alcance
-
-Incluye un catálogo con SKU único, existencias por producto en un almacén, entradas manuales, ventas internas en bolivianos, alertas visuales de reposición, historial de movimientos y el módulo preexistente de cuentas y roles. Quedan fuera facturación fiscal, SIAT, compras y proveedores, sucursales, lotes y números de serie, cobros en línea, devoluciones, anulaciones y ajustes directos de saldo.
+Incluye los módulos del PRD presentado. Las entradas se registran directamente contra una sucursal. Compras, órdenes de compra, cuentas por pagar, comercio electrónico, aplicación móvil y operación para otras empresas quedan fuera del alcance.
 
 ## Requisitos funcionales
 
-| ID | Requisito |
-| --- | --- |
-| RF-01 | **Acceso al panel.** Una cuenta administradora activa con credenciales válidas recibe una sesión autenticada. Una contraseña incorrecta recibe 422. |
-| RF-02 | **Protección de operaciones.** Sin sesión, la consulta protegida recibe 401. Una cuenta sin rol administrador recibe 403 en la API si ya tiene una sesión. |
-| RF-03 | **Cierre de sesión.** Al cerrar sesión, la API devuelve 204 y la siguiente consulta protegida devuelve 401. |
-| RF-04 | **Alta de producto.** El alta válida devuelve 201, registra el precio en centavos y crea el producto con existencias en cero. |
-| RF-05 | **Búsqueda de productos.** El filtro devuelve las coincidencias de productos activos y omite los archivados. |
-| RF-06 | **Edición de producto.** Una edición válida actualiza los campos autorizados y conserva el stock registrado. |
-| RF-07 | **SKU único.** La API normaliza el SKU a mayúsculas, rechaza duplicados con 422 y conserva la reserva del SKU archivado. |
-| RF-08 | **Archivo y restauración.** Un producto con stock cero puede archivarse y restaurarse. Con existencias, el archivo devuelve 422. |
-| RF-09 | **Entrada de stock.** Una entrada válida suma la cantidad, guarda el producto, fecha, usuario y nota opcional. |
-| RF-10 | **Validación de entradas.** Cero, negativos y cantidades no enteras devuelven 422 y no cambian el stock. |
-| RF-11 | **Venta multiproducto.** La venta devuelve 201, usa el precio vigente del catálogo, guarda las líneas y descuenta las cantidades. |
-| RF-12 | **Rechazo por falta de stock.** Si una línea no tiene stock suficiente, se devuelve 422, no se crea venta ni se modifica ningún saldo. |
-| RF-13 | **Historial de ventas.** El listado permite consultar una venta y su detalle conserva el precio al momento de vender, incluso si cambia el catálogo. |
-| RF-14 | **Control de niveles.** El filtro de nivel bajo incluye existencias menores o iguales al mínimo. El filtro agotado muestra stock cero. |
-| RF-15 | **Movimientos por producto.** El detalle devuelve el saldo actual y las cantidades registradas de entradas y salidas. |
-| RF-16 | **Administración de acceso.** Una persona administradora puede crear un rol y asignarlo a un usuario. Los roles distintos de Administrador carecen de acceso al panel. |
-
-## Requisitos no funcionales
-
-| ID | Categoría | Criterio verificable |
+| ID | Funcionalidad | Criterio principal y verificación |
 | --- | --- | --- |
-| RNF-01 | Seguridad | Contraseñas con hash, cookies de sesión, CSRF para escrituras, límite de intentos de acceso y respuesta 401/403 para peticiones protegidas sin autorización. |
-| RNF-02 | Rendimiento | Consultas principales paginadas en 20 filas y detalle de inventario en 10 por grupo. Meta de p95 menor a 1 segundo en una instalación local con 1.000 productos y 10 consultas concurrentes. |
-| RNF-03 | Disponibilidad | Frontend y backend se levantan con procesos independientes. Tras un reinicio, las operaciones confirmadas siguen disponibles en PostgreSQL. |
-| RNF-04 | Usabilidad | Interfaz en español, importes en BOB, formularios con feedback de validación y navegación en escritorio y móvil. |
-| RNF-05 | Integridad | Entradas y ventas usan transacciones. El producto se bloquea durante el cambio de stock y el esquema impide saldos negativos. |
+| FR-001 | Autenticación | Una cuenta habilitada con credenciales válidas accede. Se verifica con la API de sesión. |
+| FR-002 | Gestión de usuarios | Un administrador autorizado administra cuentas y sus roles. |
+| FR-003 | Roles y permisos | El menú y la API aplican los permisos de la cuenta. |
+| FR-004 | Gestión de sucursales | Un código de sucursal único queda disponible para operaciones. |
+| FR-005 | Gestión de clientes | El cliente registrado puede asociarse a una venta. |
+| FR-006 | Gestión de categorías | La categoría queda disponible al editar el producto. |
+| FR-007 | Gestión de productos | Un SKU único permite consultar y administrar el producto. |
+| FR-008 | Registro de unidades por serie | El ingreso serializado exige una serie única por unidad. |
+| FR-009 | Disponibilidad por número de serie | La consulta muestra producto, local y disponibilidad de la serie. |
+| FR-010 | Stock independiente por sucursal | Los productos muestran sus existencias en la sucursal elegida. |
+| FR-011 | Ingreso de stock | La cantidad recibida se suma solamente al local seleccionado. |
+| FR-012 | Movimientos de inventario | Cada entrada y salida conserva la operación relacionada y su responsable. |
+| FR-013 | Registro de ventas | El vendedor registra uno o varios productos con el precio vigente. |
+| FR-014 | Detalle de venta | Cada línea guarda producto, cantidad y precio histórico. |
+| FR-015 | Venta por número de serie | El equipo se asocia con la línea de venta y deja de estar disponible. |
+| FR-016 | Descuento de existencias | La venta válida descuenta solo la existencia del local elegido. |
+| FR-017 | Generación de recibo | La venta cuenta con un recibo comercial persistente e imprimible. |
+| FR-018 | Emisión de factura | Se guarda la solicitud y el resultado de la integración. La emisión real queda pendiente de homologación y configuración autorizada. |
+| FR-019 | Historial de ventas | El usuario autorizado consulta ventas por sucursal. |
+| FR-020 | Consulta del detalle de una venta | El detalle muestra importes históricos, cliente y series cuando corresponda. |
+| FR-021 | Reportes | El reporte presenta ventas, importes y unidades recibidas por local y fechas. |
 
-La meta de latencia y la accesibilidad visual requieren revisión adicional en el entorno de entrega.
+## Requisitos no funcionales del PRD original
 
-## Supuestos y restricciones
-
-- Un solo almacén, cantidades enteras y moneda BOB. El catálogo define el precio de venta vigente. El registro conserva ese precio como dato histórico.
-- Cada entrada registra un producto. Una venta registra de 1 a 50 productos sin repetir SKU.
-- Las operaciones de inventario quedan bajo el rol Administrador. El catálogo aplica borrado lógico y permite archivar solo un producto sin existencias.
-- Quasar + Node.js, Laravel 13 con PHP 8.3 y PostgreSQL 17.7. El frontend consume `/api/v1` mediante el proxy de desarrollo.
-- La entrega académica se prepara en disco. La publicación del repositorio corresponde al estudiante.
-
-## Riesgos
-
-| Riesgo | Control |
+| ID | Criterio |
 | --- | --- |
-| Ventas concurrentes sobre las mismas existencias | Bloqueos por producto, orden de bloqueo por identificador y transacciones. |
-| Reposición registrada por error | Validación de cantidades, historial y confirmación visual. Los ajustes contables quedan fuera de alcance. |
-| Inconsistencia por escritura SQL ajena a la aplicación | Las escrituras operativas pasan por la API. SQL de ejemplo se verifica contra el saldo derivado. |
-| Pérdida del servidor local | Usar copias de seguridad de PostgreSQL antes de una operación real. |
+| NFR-001 | Requerir sesión para las operaciones internas. |
+| NFR-002 | Aplicar permisos en el servidor y en la navegación. |
+| NFR-003 | Almacenar contraseñas con hash y usar protección CSRF en peticiones de escritura. |
+| NFR-004 | Validar y registrar cada venta y el inventario en una transacción. |
+| NFR-005 | Conciliar stock local y consolidado. |
+| NFR-006 | Garantizar unicidad de series normalizadas. |
+| NFR-007 | Validar requeridos, catálogos y restricciones numéricas. |
+| NFR-008 | Mostrar mensajes de éxito, estado y errores. |
+| NFR-009 | Usar API Laravel y frontend Quasar separados. |
+| NFR-010 | Organizar modelos, servicios, controladores, migraciones y pruebas. |
+| NFR-011 | Permitir operar desde un navegador. |
+| NFR-012 | Usar HTTP en desarrollo y HTTPS en despliegue. |
+| NFR-013 | Registrar la confirmación, rechazo o falta de respuesta del servicio fiscal. |
+| NFR-014 | Verificar los flujos principales con pruebas funcionales. |
+
+## Reglas de negocio
+
+| ID | Regla |
+| --- | --- |
+| BR-001 | Solo acceden las cuentas autenticadas y con permisos. |
+| BR-002 | Cada operación requiere el permiso correspondiente. |
+| BR-003 | Los productos serializados requieren identificar las unidades individualmente. |
+| BR-004 | Una unidad vendida no puede volver a venderse. |
+| BR-005 | Cada sucursal mantiene existencias propias. |
+| BR-006 | Toda entrada se vincula a una sucursal. |
+| BR-007 | Una venta requiere existencia suficiente y series disponibles en su sucursal. |
+| BR-008 | La confirmación de venta descuenta existencias del local. |
+| BR-009 | El estado fiscal depende de la respuesta confirmada por el servicio autorizado. |
+| BR-010 | El ingreso de stock se registra sin una compra a proveedor. |
+
+## Riesgos y verificación
+
+Los errores de concurrencia se controlan con bloqueos y transacciones. La duplicidad de serie tiene una restricción SQL y validación de entrada. Las facturas quedan pendientes si falta configuración o respuesta fiscal. La homologación requiere datos válidos del emisor y acceso a un servicio autorizado. La validación legal y la política de respaldos siguen sujetas a revisión del proyecto.
+
+La [trazabilidad](trazabilidad.md) enlaza las historias con las pruebas. Los scripts SQL se verifican en PostgreSQL y el flujo fiscal en pruebas con un servicio simulado.

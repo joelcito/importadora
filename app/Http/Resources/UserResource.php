@@ -15,7 +15,11 @@ class UserResource extends JsonResource
             'email' => $this->email,
             'role_id' => $this->role_id,
             'role' => RoleResource::make($this->whenLoaded('role')),
+            'permissions' => $this->panelPermissions(),
             'deleted_at' => $this->deleted_at,
+            'usuario_registro_id' => $this->usuario_registro_id,
+            'usuario_modificador_id' => $this->usuario_modificador_id,
+            'usuario_eliminador_id' => $this->usuario_eliminador_id,
         ];
     }
 }

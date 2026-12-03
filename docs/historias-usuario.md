@@ -1,10 +1,10 @@
 # Historias de usuario
 
-Los puntos (2, 3 y 5) estiman complejidad relativa. Todas son **Must** porque cubren la operación mínima o sus salvaguardas. El documento de evaluación deja el mínimo como ejemplo, por lo que esta entrega cubre 16 historias. Las historias se pueden validar por separado con datos propios. El orden de entrega sigue dependencias técnicas como autenticación y catálogo.
+Los puntos (2, 3 y 5) estiman complejidad relativa. Todas son **Must** porque cubren la operación mínima o sus salvaguardas. El documento de evaluación deja el mínimo como ejemplo, por lo que esta entrega cubre 27 historias. Las historias se pueden validar por separado con datos propios. El orden de entrega sigue dependencias técnicas como autenticación y catálogo.
 
 ## HU-01 · Acceso al panel
 
-**Requisito** RF-01 · **Prioridad** Must · **Estimación** 3 puntos
+**Prioridad** Must · **Estimación** 3 puntos
 
 Como administrador del comercio, quiero iniciar sesión con mi correo y contraseña, para operar el sistema con mi cuenta.
 
@@ -14,17 +14,17 @@ Como administrador del comercio, quiero iniciar sesión con mi correo y contrase
 
 ## HU-02 · Protección de operaciones
 
-**Requisito** RF-02 · **Prioridad** Must · **Estimación** 3 puntos
+**Prioridad** Must · **Estimación** 3 puntos
 
 Como administrador del comercio, quiero restringir la API a cuentas administradoras, para prevenir cambios no autorizados.
 
-**Criterio de aceptación.** Sin sesión, la consulta protegida recibe 401. Una cuenta sin rol administrador recibe 403 en la API si ya tiene una sesión.
+**Criterio de aceptación.** Sin sesión, la consulta protegida recibe 401. Una cuenta autenticada sin el permiso correspondiente recibe 403 en la API.
 
 **Escenario principal** `acceso.feature` · «Consulta sin sesión».
 
 ## HU-03 · Cierre de sesión
 
-**Requisito** RF-03 · **Prioridad** Must · **Estimación** 2 puntos
+**Prioridad** Must · **Estimación** 2 puntos
 
 Como administrador del comercio, quiero cerrar mi sesión, para evitar que otra persona use mi acceso.
 
@@ -34,7 +34,7 @@ Como administrador del comercio, quiero cerrar mi sesión, para evitar que otra 
 
 ## HU-04 · Alta de producto
 
-**Requisito** RF-04 · **Prioridad** Must · **Estimación** 3 puntos
+**Prioridad** Must · **Estimación** 3 puntos
 
 Como administrador del comercio, quiero registrar un producto con SKU, nombre, precio y mínimo, para tener una referencia única para operar el stock.
 
@@ -44,7 +44,7 @@ Como administrador del comercio, quiero registrar un producto con SKU, nombre, p
 
 ## HU-05 · Búsqueda de productos
 
-**Requisito** RF-05 · **Prioridad** Must · **Estimación** 2 puntos
+**Prioridad** Must · **Estimación** 2 puntos
 
 Como administrador del comercio, quiero buscar un producto por SKU o nombre, para ubicarlo sin recorrer todo el catálogo.
 
@@ -54,7 +54,7 @@ Como administrador del comercio, quiero buscar un producto por SKU o nombre, par
 
 ## HU-06 · Edición de producto
 
-**Requisito** RF-06 · **Prioridad** Must · **Estimación** 3 puntos
+**Prioridad** Must · **Estimación** 3 puntos
 
 Como administrador del comercio, quiero actualizar los datos comerciales de un producto, para mantener definido el precio y el umbral vigentes.
 
@@ -64,7 +64,7 @@ Como administrador del comercio, quiero actualizar los datos comerciales de un p
 
 ## HU-07 · SKU único
 
-**Requisito** RF-07 · **Prioridad** Must · **Estimación** 2 puntos
+**Prioridad** Must · **Estimación** 2 puntos
 
 Como administrador del comercio, quiero recibir un error al repetir un SKU, para evitar referencias ambiguas.
 
@@ -74,7 +74,7 @@ Como administrador del comercio, quiero recibir un error al repetir un SKU, para
 
 ## HU-08 · Archivo y restauración
 
-**Requisito** RF-08 · **Prioridad** Must · **Estimación** 3 puntos
+**Prioridad** Must · **Estimación** 3 puntos
 
 Como administrador del comercio, quiero archivar productos sin stock y restaurarlos, para retirar referencias que ya no uso y preservar su historial.
 
@@ -84,7 +84,7 @@ Como administrador del comercio, quiero archivar productos sin stock y restaurar
 
 ## HU-09 · Entrada de stock
 
-**Requisito** RF-09 · **Prioridad** Must · **Estimación** 3 puntos
+**Prioridad** Must · **Estimación** 3 puntos
 
 Como administrador del comercio, quiero registrar el ingreso de unidades y una nota, para actualizar existencias con un registro auditable.
 
@@ -94,7 +94,7 @@ Como administrador del comercio, quiero registrar el ingreso de unidades y una n
 
 ## HU-10 · Validación de entradas
 
-**Requisito** RF-10 · **Prioridad** Must · **Estimación** 2 puntos
+**Prioridad** Must · **Estimación** 2 puntos
 
 Como administrador del comercio, quiero rechazar cantidades inválidas, para conservar un saldo consistente.
 
@@ -104,7 +104,7 @@ Como administrador del comercio, quiero rechazar cantidades inválidas, para con
 
 ## HU-11 · Venta multiproducto
 
-**Requisito** RF-11 · **Prioridad** Must · **Estimación** 5 puntos
+**Prioridad** Must · **Estimación** 5 puntos
 
 Como administrador del comercio, quiero registrar una venta con varios productos, para descontar unidades y obtener el total.
 
@@ -114,7 +114,7 @@ Como administrador del comercio, quiero registrar una venta con varios productos
 
 ## HU-12 · Rechazo por falta de stock
 
-**Requisito** RF-12 · **Prioridad** Must · **Estimación** 5 puntos
+**Prioridad** Must · **Estimación** 5 puntos
 
 Como administrador del comercio, quiero recibir un rechazo si una línea supera las existencias, para evitar saldos negativos y ventas parciales.
 
@@ -124,7 +124,7 @@ Como administrador del comercio, quiero recibir un rechazo si una línea supera 
 
 ## HU-13 · Historial de ventas
 
-**Requisito** RF-13 · **Prioridad** Must · **Estimación** 3 puntos
+**Prioridad** Must · **Estimación** 3 puntos
 
 Como administrador del comercio, quiero consultar las ventas y el detalle guardado, para conocer qué se vendió y a qué precio.
 
@@ -134,7 +134,7 @@ Como administrador del comercio, quiero consultar las ventas y el detalle guarda
 
 ## HU-14 · Control de niveles
 
-**Requisito** RF-14 · **Prioridad** Must · **Estimación** 3 puntos
+**Prioridad** Must · **Estimación** 3 puntos
 
 Como administrador del comercio, quiero filtrar los productos con stock bajo o agotado, para priorizar la reposición.
 
@@ -144,7 +144,7 @@ Como administrador del comercio, quiero filtrar los productos con stock bajo o a
 
 ## HU-15 · Movimientos por producto
 
-**Requisito** RF-15 · **Prioridad** Must · **Estimación** 3 puntos
+**Prioridad** Must · **Estimación** 3 puntos
 
 Como administrador del comercio, quiero consultar entradas y salidas por producto, para explicar el saldo de inventario.
 
@@ -154,10 +154,98 @@ Como administrador del comercio, quiero consultar entradas y salidas por product
 
 ## HU-16 · Administración de acceso
 
-**Requisito** RF-16 · **Prioridad** Must · **Estimación** 3 puntos
+**Prioridad** Must · **Estimación** 3 puntos
 
 Como administrador del comercio, quiero crear roles y usuarios vinculados, para mantener el catálogo de cuentas autorizado.
 
-**Criterio de aceptación.** Una persona administradora puede crear un rol y asignarlo a un usuario. Los roles distintos de Administrador carecen de acceso al panel.
+**Criterio de aceptación.** Una persona administradora puede crear un rol y asignarlo a un usuario. Los roles con permisos explícitos acceden a sus módulos; un rol sin permisos recibe rechazo de acceso.
 
 **Escenario principal** `acceso.feature` · «Crear un rol y un usuario asociado».
+
+## HU-17 · Crear un local
+
+**Requisito original** FR-004 · **Prioridad** Must · **Estimación** 3 puntos
+
+Como administrador, quiero dar de alta una sucursal, para registrar operaciones en ella.
+
+**Criterio de aceptación.** La sucursal activa aparece en el selector. El código es único.
+
+## HU-18 · Asociar cliente a la venta
+
+**Requisito original** FR-005 · **Prioridad** Must · **Estimación** 3 puntos
+
+Como vendedor, quiero registrar un cliente y asociarlo a una venta, para identificar al comprador.
+
+**Criterio de aceptación.** El detalle conserva la identidad y el nombre del cliente.
+
+## HU-19 · Clasificar productos
+
+**Requisito original** FR-006 · **Prioridad** Must · **Estimación** 2 puntos
+
+Como administrador, quiero asignar una categoría al producto, para organizar el catálogo.
+
+**Criterio de aceptación.** La consulta del producto muestra su categoría.
+
+## HU-20 · Registrar series de recepción
+
+**Requisito original** FR-008 · **Prioridad** Must · **Estimación** 5 puntos
+
+Como encargado de inventario, quiero ingresar una serie por unidad, para identificar físicamente los equipos.
+
+**Criterio de aceptación.** La recepción rechaza una serie repetida incluso en otra sucursal.
+
+## HU-21 · Consultar disponibilidad
+
+**Requisito original** FR-009 · **Prioridad** Must · **Estimación** 3 puntos
+
+Como vendedor, quiero buscar una serie, para verificar si está disponible y en qué local.
+
+**Criterio de aceptación.** El resultado identifica el producto, la sucursal y el estado.
+
+## HU-22 · Consultar stock por sucursal
+
+**Requisito original** FR-010 · **Prioridad** Must · **Estimación** 5 puntos
+
+Como encargado de inventario, quiero ver el saldo de una sucursal, para controlar solamente sus existencias.
+
+**Criterio de aceptación.** Una entrada o venta en un local no cambia el saldo de otro.
+
+## HU-23 · Vender una unidad serializada
+
+**Requisito original** FR-015 · **Prioridad** Must · **Estimación** 5 puntos
+
+Como vendedor, quiero seleccionar una serie de la sucursal de venta, para que quede vinculada a la operación.
+
+**Criterio de aceptación.** Se rechaza una serie ajena o vendida y se preserva el stock.
+
+## HU-24 · Emitir recibo comercial
+
+**Requisito original** FR-017 · **Prioridad** Must · **Estimación** 3 puntos
+
+Como vendedor, quiero imprimir el recibo de una venta, para entregar su constancia.
+
+**Criterio de aceptación.** El recibo persistido mantiene total, cantidades y series.
+
+## HU-25 · Solicitar factura
+
+**Requisito original** FR-018 · **Prioridad** Must · **Estimación** 5 puntos
+
+Como vendedor autorizado, quiero solicitar la facturación y ver su estado, para conocer si la operación fue aceptada.
+
+**Criterio de aceptación.** Sin confirmación permanece pendiente. Una aceptación requiere CUF y código de recepción; la prueba simula el proveedor fiscal.
+
+## HU-26 · Consultar reportes
+
+**Requisito original** FR-021 · **Prioridad** Must · **Estimación** 3 puntos
+
+Como administrador, quiero consultar entradas y ventas por sucursal y fechas, para resumir la operación.
+
+**Criterio de aceptación.** Los conteos, cantidades e importes corresponden al filtro.
+
+## HU-27 · Limitar operaciones por rol
+
+**Requisito original** FR-003 · **Prioridad** Must · **Estimación** 3 puntos
+
+Como administrador, quiero asignar permisos, para limitar las acciones de cada cuenta.
+
+**Criterio de aceptación.** El vendedor puede vender y recibe 403 en un módulo administrativo sin autorización.

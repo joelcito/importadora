@@ -1,6 +1,6 @@
 # Importadora
 
-Sistema académico de catálogo, entradas de stock, ventas e inventario para un comercio de equipos y accesorios. El frontend usa el template [Quasar Admin de Pratik Patel](https://github.com/pratik227/quasar-admin), con su licencia MIT en `frontend-app/LICENSE.md`. Laravel administra la API y PostgreSQL persiste los datos.
+Sistema académico de ventas e inventario para Importadora Click. Incluye sucursales, clientes, categorías, productos, entradas por local, números de serie, recibos, solicitudes de facturación y reportes. El frontend usa el template [Quasar Admin de Pratik Patel](https://github.com/pratik227/quasar-admin), con su licencia MIT en `frontend-app/LICENSE.md`. Laravel administra la API y PostgreSQL persiste los datos.
 
 **Integrante (modalidad individual)** Joel Flores Quispe (código de estudiante pendiente).
 **Curso** Taller de Sistemas III · Segundo Parcial · Universidad Boliviana de Informática.
@@ -12,7 +12,7 @@ Sistema académico de catálogo, entradas de stock, ventas e inventario para un 
 | `app/`, `routes/`, `database/migrations/` | Backend Laravel. |
 | `frontend-app/` | Proyecto Quasar independiente, con su propio `package.json` y archivo de dependencias bloqueadas. |
 | [docs/PRD.md](docs/PRD.md) | Requisitos y alcance. |
-| [docs/historias-usuario.md](docs/historias-usuario.md) | 16 historias y criterios de aceptación. |
+| [docs/historias-usuario.md](docs/historias-usuario.md) | 27 historias y criterios de aceptación. |
 | [docs/modelo-er/](docs/modelo-er/) | Diagrama en PNG, fuente Mermaid y diccionario. |
 | [docs/trazabilidad.md](docs/trazabilidad.md) | Relación entre requisitos, historias, entidades y escenarios. |
 | [docs/bitacora-ia.md](docs/bitacora-ia.md) | Uso y revisión de IA. |
@@ -79,3 +79,9 @@ python -m behave features
 Behave levanta un servidor PHP con una base SQLite temporal por escenario. La importación SQL se verifica aparte en PostgreSQL para cubrir las restricciones específicas del motor.
 
 Desde el panel, el recorrido de demostración es **Productos → Entradas → Ventas → Inventario**. Crea un producto, registra 10 unidades, vende 3 y busca el saldo de 7 y ambos movimientos. Intenta vender 8 unidades del mismo producto para comprobar el rechazo y la conservación del saldo.
+
+## Facturación SIAT
+
+La solicitud requiere una venta asociada a un cliente registrado con documento. En desarrollo queda pendiente hasta recibir confirmación fiscal. El comprobante de Ventas es un recibo comercial.
+
+El backend permite conectar un servicio autorizado mediante SIAT_GATEWAY_URL y SIAT_GATEWAY_TOKEN. La API envía un POST JSON con venta, sucursal, cliente, moneda, importes en centavos y líneas. El servicio debe implementar la comunicación oficial, manejar CUIS/CUFD e interpretar la respuesta del SIN. Para confirmar debe devolver status=accepted, cuf y reception_code. Para rechazo definitivo puede devolver status=rejected y message. Debe respetar Idempotency-Key para evitar emitir dos veces la misma venta; se recomienda asignar un servicio o espacio de idempotencia propio a cada instalación. Las solicitudes sin confirmación permanecen pendientes. Antes de emitir comprobantes fiscales se requiere configuración y pruebas con el entorno autorizado.

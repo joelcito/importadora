@@ -40,6 +40,7 @@ class ScenarioServer:
                 "CACHE_STORE": "array",
                 "BCRYPT_ROUNDS": "4",
                 "ADMIN_EMAIL": "bdd-admin@example.test",
+                "SIAT_GATEWAY_URL": "",
                 "ADMIN_PASSWORD": "BddPrueba2026",
             }
             subprocess.run(
