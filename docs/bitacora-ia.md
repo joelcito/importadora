@@ -33,6 +33,16 @@ La revisión y defensa final de estos documentos corresponde al estudiante.
 
 ## Revisión contra el PRD presentado
 
-El estudiante solicitó recuperar los módulos del documento original v0.3 de Importadora Click. El primer alcance de cuatro módulos ya no cubría sucursales, clientes, categorías, series, permisos operativos, recibos, facturación y reportes. Se detectó al comparar los 21 requisitos originales con las rutas y pantallas. Se ampliaron la aplicación, el modelo y las pruebas usando los identificadores FR originales.
+El estudiante solicitó recuperar los módulos del documento original v0.3 de Importadora Click. El primer alcance de cuatro módulos ya no cubría sucursales, clientes, categorías, series, permisos operativos, recibos, facturación y reportes. Se detectó al comparar los 21 requisitos originales con las rutas y pantallas. Se ampliaron la aplicación, el modelo y las pruebas usando la correspondencia entre los requisitos originales y los RF.
 
 Se mantuvieron Quasar, Laravel y PostgreSQL por la decisión previa de separar frontend y backend. La confirmación fiscal se verificó mediante un proveedor simulado. La configuración y homologación ante el servicio real siguen pendientes.
+
+
+## Correcciones de contenido en la revisión del parcial
+
+| Hallazgo en el contenido asistido por IA | Corrección |
+| --- | --- |
+| Los identificadores FR y NFR contradicen el formato del enunciado. | Se usa RF-xx y RNF-xx con la misma numeración significativa. |
+| La historia de protección general decía que las operaciones eran exclusivas de administradores, aunque otros roles tienen permisos propios. | La historia distingue acceso sin sesión, permiso concedido y permiso denegado. |
+| La semilla concentraba los productos de cada tipo en un local y dejaba una sola venta, lo que impedía comparar saldos y reportes de forma representativa. | Se incluyen productos compartidos entre locales, varias ventas y series disponibles y vendidas. |
+| El SQL académico incluía tablas de infraestructura como caché y sesiones. | El DDL documenta el dominio y conserva las claves, restricciones y auditoría de las entidades del negocio. |

@@ -30,3 +30,6 @@ Thumbs.db
 /frontend/
 /frontend-quasar-admin/
 /features/**/__pycache__/
+
+/.agents/
+/.claude/skills/

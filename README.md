@@ -59,14 +59,14 @@ Abre [el login de Quasar](http://localhost:9000/#/login). El servidor Node reenv
 
 ### Base de demostración con SQL
 
-Como alternativa a las migraciones iniciales, ejecuta los dos archivos en una base PostgreSQL **vacía**. Utiliza un nombre de base de demostración y configura Laravel para apuntar a ella.
+Ejecuta los dos archivos en una base PostgreSQL **vacía** y separada para consultar los datos del negocio. Para ejecutar Laravel con su infraestructura de sesiones, caché y colas, prepara la base de la aplicación con las migraciones de la sección Backend Laravel.
 
 ```cmd
 createdb -h localhost -U postgres importadora_demo
 psql -h localhost -U postgres -d importadora_demo -v ON_ERROR_STOP=1 -f database/schema.sql -f database/seed.sql
 ```
 
-Los datos SQL son ficticios. La cuenta de esa base de demostración es `demo@example.test` con clave `Demostracion2026!`. Su hash se guarda en la semilla. La base habitual utiliza la cuenta configurada en su propio `.env`.
+Los datos SQL son ficticios. La semilla incluye tres perfiles, dos sucursales, tres clientes, tres ventas y equipos con series disponibles y vendidas. La base habitual utiliza la cuenta configurada en su propio `.env`.
 
 ### Verificación
 

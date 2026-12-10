@@ -1,251 +1,338 @@
 # Historias de usuario
 
-Los puntos (2, 3 y 5) estiman complejidad relativa. Todas son **Must** porque cubren la operación mínima o sus salvaguardas. El documento de evaluación deja el mínimo como ejemplo, por lo que esta entrega cubre 27 historias. Las historias se pueden validar por separado con datos propios. El orden de entrega sigue dependencias técnicas como autenticación y catálogo.
+Los puntos (2, 3 y 5) estiman complejidad relativa. Must cubre la operación indispensable, Should agrega valor con una alternativa operativa y Could puede posponerse. Cada historia se puede preparar con datos propios.
 
 ## HU-01 · Acceso al panel
 
-**Prioridad** Must · **Estimación** 3 puntos
+**Requisitos** RF-01 · **Prioridad** Must · **Estimación** 3 puntos
 
 Como administrador del comercio, quiero iniciar sesión con mi correo y contraseña, para operar el sistema con mi cuenta.
 
-**Criterio de aceptación.** Una cuenta administradora activa con credenciales válidas recibe una sesión autenticada. Una contraseña incorrecta recibe 422.
+**Criterios de aceptación**
 
-**Escenario principal** `acceso.feature` · «Inicio de sesión válido».
+- Una cuenta administradora activa inicia sesión con las credenciales correctas.
+- Una contraseña incorrecta impide el acceso.
+- Una cuenta archivada queda excluida del acceso.
 
 ## HU-02 · Protección de operaciones
 
-**Prioridad** Must · **Estimación** 3 puntos
+**Requisitos** RF-01 · **Prioridad** Must · **Estimación** 3 puntos
 
-Como administrador del comercio, quiero restringir la API a cuentas administradoras, para prevenir cambios no autorizados.
+Como administrador del comercio, quiero restringir las operaciones a cuentas autorizadas, para prevenir cambios no autorizados.
 
-**Criterio de aceptación.** Sin sesión, la consulta protegida recibe 401. Una cuenta autenticada sin el permiso correspondiente recibe 403 en la API.
+**Criterios de aceptación**
 
-**Escenario principal** `acceso.feature` · «Consulta sin sesión».
+- Una cuenta autorizada puede consultar el catálogo.
+- Una visita sin sesión debe identificarse.
+- Una cuenta autenticada sin permiso recibe un rechazo.
 
 ## HU-03 · Cierre de sesión
 
-**Prioridad** Must · **Estimación** 2 puntos
+**Requisitos** RF-01 · **Prioridad** Must · **Estimación** 2 puntos
 
 Como administrador del comercio, quiero cerrar mi sesión, para evitar que otra persona use mi acceso.
 
-**Criterio de aceptación.** Al cerrar sesión, la API devuelve 204 y la siguiente consulta protegida devuelve 401.
+**Criterios de aceptación**
 
-**Escenario principal** `acceso.feature` · «Cerrar una sesión activa».
+- Una sesión activa se puede cerrar.
+- La consulta protegida posterior exige autenticarse.
+- El sistema impide usar el cierre como una operación autenticada cuando la sesión ya expiró.
 
 ## HU-04 · Alta de producto
 
-**Prioridad** Must · **Estimación** 3 puntos
+**Requisitos** RF-07 · **Prioridad** Must · **Estimación** 3 puntos
 
 Como administrador del comercio, quiero registrar un producto con SKU, nombre, precio y mínimo, para tener una referencia única para operar el stock.
 
-**Criterio de aceptación.** El alta válida devuelve 201, registra el precio en centavos y crea el producto con existencias en cero.
+**Criterios de aceptación**
 
-**Escenario principal** `productos.feature` · «Alta de un producto».
+- Un SKU válido se guarda en mayúsculas.
+- Un producto nuevo tiene cero existencias.
+- Un precio cero impide el alta.
 
 ## HU-05 · Búsqueda de productos
 
-**Prioridad** Must · **Estimación** 2 puntos
+**Requisitos** RF-07 · **Prioridad** Must · **Estimación** 2 puntos
 
 Como administrador del comercio, quiero buscar un producto por SKU o nombre, para ubicarlo sin recorrer todo el catálogo.
 
-**Criterio de aceptación.** El filtro devuelve las coincidencias de productos activos y omite los archivados.
+**Criterios de aceptación**
 
-**Escenario principal** `productos.feature` · «Búsqueda por SKU o nombre».
+- El filtro reconoce coincidencias parciales de SKU o nombre.
+- Los productos archivados quedan fuera del listado activo.
+- Una búsqueda sin coincidencias devuelve una lista vacía.
 
 ## HU-06 · Edición de producto
 
-**Prioridad** Must · **Estimación** 3 puntos
+**Requisitos** RF-07 · **Prioridad** Must · **Estimación** 3 puntos
 
 Como administrador del comercio, quiero actualizar los datos comerciales de un producto, para mantener definido el precio y el umbral vigentes.
 
-**Criterio de aceptación.** Una edición válida actualiza los campos autorizados y conserva el stock registrado.
+**Criterios de aceptación**
 
-**Escenario principal** `productos.feature` · «Editar los datos de un producto».
+- El cambio de nombre y precio se conserva.
+- Editar los datos comerciales mantiene el saldo.
+- Un precio inválido se rechaza y conserva los datos anteriores.
 
 ## HU-07 · SKU único
 
-**Prioridad** Must · **Estimación** 2 puntos
+**Requisitos** RF-07 · **Prioridad** Must · **Estimación** 2 puntos
 
 Como administrador del comercio, quiero recibir un error al repetir un SKU, para evitar referencias ambiguas.
 
-**Criterio de aceptación.** La API normaliza el SKU a mayúsculas, rechaza duplicados con 422 y conserva la reserva del SKU archivado.
+**Criterios de aceptación**
 
-**Escenario principal** `productos.feature` · «SKU duplicado sin distinguir mayúsculas».
+- Un SKU diferente se puede reservar aunque comparta el prefijo con otro.
+- Las diferencias de mayúsculas no permiten duplicar el SKU.
+- Archivar el producto no libera su SKU.
 
 ## HU-08 · Archivo y restauración
 
-**Prioridad** Must · **Estimación** 3 puntos
+**Requisitos** RF-07 · **Prioridad** Could · **Estimación** 3 puntos
 
 Como administrador del comercio, quiero archivar productos sin stock y restaurarlos, para retirar referencias que ya no uso y preservar su historial.
 
-**Criterio de aceptación.** Un producto con stock cero puede archivarse y restaurarse. Con existencias, el archivo devuelve 422.
+**Criterios de aceptación**
 
-**Escenario principal** `productos.feature` · «Archivar y restaurar un producto sin stock».
+- Un producto sin stock se puede archivar y pasa al listado de archivados.
+- La restauración lo devuelve al catálogo activo.
+- Un producto con saldo positivo no se archiva.
 
 ## HU-09 · Entrada de stock
 
-**Prioridad** Must · **Estimación** 3 puntos
+**Requisitos** RF-11 · **Prioridad** Must · **Estimación** 3 puntos
 
 Como administrador del comercio, quiero registrar el ingreso de unidades y una nota, para actualizar existencias con un registro auditable.
 
-**Criterio de aceptación.** Una entrada válida suma la cantidad, guarda el producto, fecha, usuario y nota opcional.
+**Criterios de aceptación**
 
-**Escenario principal** `inventario.feature` · «Registrar una entrada de unidades».
+- Una entrada suma las unidades al saldo de la sucursal.
+- El movimiento identifica fecha, producto y responsable.
+- Una nota puede omitirse y una entrada de cero unidades se rechaza.
 
 ## HU-10 · Validación de entradas
 
-**Prioridad** Must · **Estimación** 2 puntos
+**Requisitos** RF-11 · **Prioridad** Must · **Estimación** 2 puntos
 
 Como administrador del comercio, quiero rechazar cantidades inválidas, para conservar un saldo consistente.
 
-**Criterio de aceptación.** Cero, negativos y cantidades no enteras devuelven 422 y no cambian el stock.
+**Criterios de aceptación**
 
-**Escenario principal** `inventario.feature` · «Rechazar cantidades inválidas».
+- Una entrada de una unidad es válida.
+- Cero y cantidades negativas se rechazan.
+- Las cantidades fraccionarias se rechazan sin modificar el saldo.
 
 ## HU-11 · Venta multiproducto
 
-**Prioridad** Must · **Estimación** 5 puntos
+**Requisitos** RF-13, RF-14, RF-16 · **Prioridad** Must · **Estimación** 5 puntos
 
 Como administrador del comercio, quiero registrar una venta con varios productos, para descontar unidades y obtener el total.
 
-**Criterio de aceptación.** La venta devuelve 201, usa el precio vigente del catálogo, guarda las líneas y descuenta las cantidades.
+**Criterios de aceptación**
 
-**Escenario principal** `ventas.feature` · «Venta de dos productos».
+- Una venta con dos productos guarda dos líneas y descuenta cada cantidad.
+- El total resulta de multiplicar cantidades por precios vigentes y sumar los subtotales.
+- Repetir un producto en dos líneas rechaza la operación.
 
 ## HU-12 · Rechazo por falta de stock
 
-**Prioridad** Must · **Estimación** 5 puntos
+**Requisitos** RF-13, RF-16 · **Prioridad** Must · **Estimación** 5 puntos
 
 Como administrador del comercio, quiero recibir un rechazo si una línea supera las existencias, para evitar saldos negativos y ventas parciales.
 
-**Criterio de aceptación.** Si una línea no tiene stock suficiente, se devuelve 422, no se crea venta ni se modifica ningún saldo.
+**Criterios de aceptación**
 
-**Escenario principal** `ventas.feature` · «La falta de stock rechaza la venta completa».
+- Se permite vender exactamente el saldo disponible y dejarlo en cero.
+- Si una línea excede el saldo, se rechaza toda la venta.
+- El rechazo conserva los saldos y no crea una venta parcial.
 
 ## HU-13 · Historial de ventas
 
-**Prioridad** Must · **Estimación** 3 puntos
+**Requisitos** RF-14, RF-19, RF-20 · **Prioridad** Must · **Estimación** 3 puntos
 
 Como administrador del comercio, quiero consultar las ventas y el detalle guardado, para conocer qué se vendió y a qué precio.
 
-**Criterio de aceptación.** El listado permite consultar una venta y su detalle conserva el precio al momento de vender, incluso si cambia el catálogo.
+**Criterios de aceptación**
 
-**Escenario principal** `ventas.feature` · «Consultar detalle con precio histórico».
+- El listado contiene las ventas guardadas.
+- El detalle conserva el precio anterior cuando cambia el catálogo.
+- La consulta de una venta inexistente informa que no se encontró.
 
 ## HU-14 · Control de niveles
 
-**Prioridad** Must · **Estimación** 3 puntos
+**Requisitos** RF-10 · **Prioridad** Could · **Estimación** 3 puntos
 
 Como administrador del comercio, quiero filtrar los productos con stock bajo o agotado, para priorizar la reposición.
 
-**Criterio de aceptación.** El filtro de nivel bajo incluye existencias menores o iguales al mínimo. El filtro agotado muestra stock cero.
+**Criterios de aceptación**
 
-**Escenario principal** `inventario.feature` · «Filtrar productos en el mínimo».
+- El filtro de nivel bajo incluye un saldo igual al mínimo.
+- El filtro de agotados devuelve solamente saldo cero.
+- El saldo superior al mínimo queda fuera del filtro bajo.
 
 ## HU-15 · Movimientos por producto
 
-**Prioridad** Must · **Estimación** 3 puntos
+**Requisitos** RF-12 · **Prioridad** Must · **Estimación** 3 puntos
 
 Como administrador del comercio, quiero consultar entradas y salidas por producto, para explicar el saldo de inventario.
 
-**Criterio de aceptación.** El detalle devuelve el saldo actual y las cantidades registradas de entradas y salidas.
+**Criterios de aceptación**
 
-**Escenario principal** `inventario.feature` · «Consultar entradas y salidas de un producto».
+- Una entrada aparece con la cantidad recibida.
+- Una salida por venta aparece con la cantidad vendida y el saldo resultante.
+- Un producto inexistente no presenta movimientos.
 
 ## HU-16 · Administración de acceso
 
-**Prioridad** Must · **Estimación** 3 puntos
+**Requisitos** RF-02, RF-03 · **Prioridad** Must · **Estimación** 3 puntos
 
 Como administrador del comercio, quiero crear roles y usuarios vinculados, para mantener el catálogo de cuentas autorizado.
 
-**Criterio de aceptación.** Una persona administradora puede crear un rol y asignarlo a un usuario. Los roles con permisos explícitos acceden a sus módulos; un rol sin permisos recibe rechazo de acceso.
+**Criterios de aceptación**
 
-**Escenario principal** `acceso.feature` · «Crear un rol y un usuario asociado».
+- Se puede crear un rol y asociarlo a una cuenta.
+- La cuenta muestra el rol asignado.
+- Se rechaza un correo que ya pertenece a otra cuenta.
 
 ## HU-17 · Crear un local
 
-**Requisito original** FR-004 · **Prioridad** Must · **Estimación** 3 puntos
+**Requisitos** RF-04 · **Prioridad** Must · **Estimación** 3 puntos
 
 Como administrador, quiero dar de alta una sucursal, para registrar operaciones en ella.
 
-**Criterio de aceptación.** La sucursal activa aparece en el selector. El código es único.
+**Criterios de aceptación**
+
+- Una sucursal nueva aparece en el catálogo con su código.
+- El código debe ser único.
+- Una sucursal sin nombre se rechaza.
 
 ## HU-18 · Asociar cliente a la venta
 
-**Requisito original** FR-005 · **Prioridad** Must · **Estimación** 3 puntos
+**Requisitos** RF-05, RF-13 · **Prioridad** Must · **Estimación** 3 puntos
 
 Como vendedor, quiero registrar un cliente y asociarlo a una venta, para identificar al comprador.
 
-**Criterio de aceptación.** El detalle conserva la identidad y el nombre del cliente.
+**Criterios de aceptación**
+
+- La venta puede vincularse con un cliente registrado.
+- El detalle conserva el nombre del comprador asociado.
+- Una referencia a un cliente inexistente impide registrar la venta.
 
 ## HU-19 · Clasificar productos
 
-**Requisito original** FR-006 · **Prioridad** Must · **Estimación** 2 puntos
+**Requisitos** RF-06, RF-07 · **Prioridad** Must · **Estimación** 2 puntos
 
 Como administrador, quiero asignar una categoría al producto, para organizar el catálogo.
 
-**Criterio de aceptación.** La consulta del producto muestra su categoría.
+**Criterios de aceptación**
+
+- Al crear un producto se puede elegir una categoría registrada.
+- La consulta del producto muestra la categoría asignada.
+- Se rechaza una categoría inexistente.
 
 ## HU-20 · Registrar series de recepción
 
-**Requisito original** FR-008 · **Prioridad** Must · **Estimación** 5 puntos
+**Requisitos** RF-08, RF-11 · **Prioridad** Must · **Estimación** 5 puntos
 
 Como encargado de inventario, quiero ingresar una serie por unidad, para identificar físicamente los equipos.
 
-**Criterio de aceptación.** La recepción rechaza una serie repetida incluso en otra sucursal.
+**Criterios de aceptación**
+
+- Una recepción de dos equipos requiere dos series distintas.
+- Una serie repetida se rechaza incluso en otra sucursal.
+- Si falta una serie, la recepción se rechaza y el saldo no cambia.
 
 ## HU-21 · Consultar disponibilidad
 
-**Requisito original** FR-009 · **Prioridad** Must · **Estimación** 3 puntos
+**Requisitos** RF-09 · **Prioridad** Must · **Estimación** 3 puntos
 
 Como vendedor, quiero buscar una serie, para verificar si está disponible y en qué local.
 
-**Criterio de aceptación.** El resultado identifica el producto, la sucursal y el estado.
+**Criterios de aceptación**
+
+- La consulta de una serie disponible identifica producto y sucursal.
+- Una serie vendida queda fuera de los resultados disponibles.
+- Una serie desconocida devuelve una lista vacía.
 
 ## HU-22 · Consultar stock por sucursal
 
-**Requisito original** FR-010 · **Prioridad** Must · **Estimación** 5 puntos
+**Requisitos** RF-10, RF-16 · **Prioridad** Must · **Estimación** 5 puntos
 
 Como encargado de inventario, quiero ver el saldo de una sucursal, para controlar solamente sus existencias.
 
-**Criterio de aceptación.** Una entrada o venta en un local no cambia el saldo de otro.
+**Criterios de aceptación**
+
+- Una entrada modifica solamente el saldo de su sucursal.
+- Una venta descuenta solamente del local en que se registra.
+- La consulta de un producto sin movimientos en el local devuelve saldo cero.
 
 ## HU-23 · Vender una unidad serializada
 
-**Requisito original** FR-015 · **Prioridad** Must · **Estimación** 5 puntos
+**Requisitos** RF-15, RF-16, RF-20 · **Prioridad** Must · **Estimación** 5 puntos
 
 Como vendedor, quiero seleccionar una serie de la sucursal de venta, para que quede vinculada a la operación.
 
-**Criterio de aceptación.** Se rechaza una serie ajena o vendida y se preserva el stock.
+**Criterios de aceptación**
+
+- Una unidad disponible queda vinculada a la línea de venta.
+- Una serie vendida no se puede volver a vender.
+- Una serie de otro local se rechaza y el saldo permanece igual.
 
 ## HU-24 · Emitir recibo comercial
 
-**Requisito original** FR-017 · **Prioridad** Must · **Estimación** 3 puntos
+**Requisitos** RF-17 · **Prioridad** Must · **Estimación** 3 puntos
 
 Como vendedor, quiero imprimir el recibo de una venta, para entregar su constancia.
 
-**Criterio de aceptación.** El recibo persistido mantiene total, cantidades y series.
+**Criterios de aceptación**
+
+- El recibo de una venta existente conserva cantidades y total.
+- Las series de las unidades vendidas figuran en el recibo.
+- Una venta inexistente no puede tener recibo.
 
 ## HU-25 · Solicitar factura
 
-**Requisito original** FR-018 · **Prioridad** Must · **Estimación** 5 puntos
+**Requisitos** RF-18 · **Prioridad** Should · **Estimación** 5 puntos
 
 Como vendedor autorizado, quiero solicitar la facturación y ver su estado, para conocer si la operación fue aceptada.
 
-**Criterio de aceptación.** Sin confirmación permanece pendiente. Una aceptación requiere CUF y código de recepción; la prueba simula el proveedor fiscal.
+**Criterios de aceptación**
+
+- Sin confirmación fiscal la factura queda pendiente y sin CUF.
+- Una respuesta aceptada requiere CUF y código de recepción.
+- Una venta inexistente no genera solicitud fiscal.
 
 ## HU-26 · Consultar reportes
 
-**Requisito original** FR-021 · **Prioridad** Must · **Estimación** 3 puntos
+**Requisitos** RF-21 · **Prioridad** Should · **Estimación** 3 puntos
 
 Como administrador, quiero consultar entradas y ventas por sucursal y fechas, para resumir la operación.
 
-**Criterio de aceptación.** Los conteos, cantidades e importes corresponden al filtro.
+**Criterios de aceptación**
+
+- El reporte por sucursal muestra ventas, importe y unidades recibidas del local.
+- El filtro de fechas restringe el período consultado.
+- Una sucursal sin movimientos presenta totales en cero.
 
 ## HU-27 · Limitar operaciones por rol
 
-**Requisito original** FR-003 · **Prioridad** Must · **Estimación** 3 puntos
+**Requisitos** RF-03 · **Prioridad** Must · **Estimación** 3 puntos
 
 Como administrador, quiero asignar permisos, para limitar las acciones de cada cuenta.
 
-**Criterio de aceptación.** El vendedor puede vender y recibe 403 en un módulo administrativo sin autorización.
+**Criterios de aceptación**
+
+- Una cuenta con permiso de venta consulta el historial.
+- La misma cuenta no puede administrar roles sin el permiso correspondiente.
+- Una cuenta sin permiso de venta tampoco puede consultar el historial.
+
+## Revisión INVEST
+
+| Principio | Aplicación y comprobación |
+| --- | --- |
+| Independiente | Cada historia dispone de sus propias precondiciones. HU-23 prepara una recepción serializada en su escenario y puede probarse sin ejecutar antes HU-20. |
+| Negociable | La historia describe el resultado esperado. HU-14 pide distinguir los niveles de inventario y permite acordar cómo presentar el filtro. |
+| Valiosa | Cada historia identifica actor y beneficio. HU-12 evita saldos negativos y protege la integridad de la venta. |
+| Estimable | Se asignan 2, 3 o 5 puntos según validaciones, entidades y complejidad. HU-05 tiene 2 puntos y HU-23 tiene 5 por actualizar venta, series y saldo. |
+| Pequeña | Cada historia delimita una capacidad. La consulta de series (HU-21) y la venta serializada (HU-23) se especifican por separado. |
+| Comprobable | Cada historia incluye criterios observables y escenarios trazables. HU-10 comprueba el límite inferior y el rechazo de cantidades inválidas mediante ejemplos. |
