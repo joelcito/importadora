@@ -2,6 +2,7 @@
 
 import os
 from pathlib import Path
+import secrets
 import socket
 import subprocess
 import tempfile
@@ -41,7 +42,7 @@ class ScenarioServer:
                 "BCRYPT_ROUNDS": "4",
                 "ADMIN_EMAIL": "bdd-admin@example.test",
                 "SIAT_GATEWAY_URL": "",
-                "ADMIN_PASSWORD": "BddPrueba2026",
+                "ADMIN_PASSWORD": secrets.token_hex(20),
             }
             subprocess.run(
                 [PHP, "artisan", "migrate", "--seed", "--no-interaction", "--quiet"],
