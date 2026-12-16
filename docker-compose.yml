@@ -1,0 +1,37 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: importadora
+      POSTGRES_USER: panel
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Define DB_PASSWORD}
+    volumes:
+      - datos:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U panel -d importadora"]
+      interval: 3s
+      timeout: 3s
+      retries: 25
+  panel:
+    build: .
+    ports:
+      - "127.0.0.1:8080:80"
+    environment:
+      APP_KEY: ${APP_KEY:?Define APP_KEY}
+      APP_ENV: production
+      APP_DEBUG: "false"
+      APP_URL: http://localhost:8080
+      DB_CONNECTION: pgsql
+      DB_HOST: db
+      DB_DATABASE: importadora
+      DB_USERNAME: panel
+      DB_PASSWORD: ${DB_PASSWORD:?Define DB_PASSWORD}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:?Define ADMIN_EMAIL}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Define ADMIN_PASSWORD}
+      LOG_CHANNEL: stderr
+      SESSION_ENCRYPT: "true"
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  datos:

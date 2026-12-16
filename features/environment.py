@@ -49,7 +49,7 @@ class ScenarioServer:
                 cwd=ROOT, env=env, check=True,
             )
             self.server = subprocess.Popen(
-                [PHP, "-S", f"127.0.0.1:{port}", str(ROOT / "vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php")],
+                [PHP, *os.environ.get("IMPORTADORA_BDD_FLAGS", "").split(), "-S", f"127.0.0.1:{port}", str(ROOT / "vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php")],
                 cwd=ROOT / "public", env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
             )
             for _ in range(50):
