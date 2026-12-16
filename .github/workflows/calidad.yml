@@ -70,7 +70,7 @@ jobs:
           pip install playwright
           python -m playwright install --with-deps chromium
           python tests/e2e/panel.py
-      - run: docker run --rm --network host ghcr.io/zaproxy/zaproxy:stable zap-baseline.py -t http://127.0.0.1:8080 -I
+      - run: docker run --rm --network host -v "$PWD/tests/zap-rules.conf:/zap/wrk/rules.conf:ro" ghcr.io/zaproxy/zaproxy:stable zap-baseline.py -c rules.conf -t http://127.0.0.1:8080 -I
       - if: always()
         run: docker compose down -v
   gate:

@@ -3,7 +3,7 @@
 Sistema académico de ventas e inventario para Importadora Click. Incluye sucursales, clientes, categorías, productos, entradas por local, números de serie, recibos, solicitudes de facturación y reportes. El frontend usa el template [Quasar Admin de Pratik Patel](https://github.com/pratik227/quasar-admin), con su licencia MIT en `frontend-app/LICENSE.md`. Laravel administra la API y PostgreSQL persiste los datos.
 
 **Integrante (modalidad individual)** Joel Flores Quispe (código de estudiante pendiente).
-**Curso** Taller de Sistemas III · Segundo Parcial · Universidad Boliviana de Informática.
+**Curso** Taller de Sistemas III · Proyecto Final · Universidad Boliviana de Informática.
 
 ## Estructura
 
@@ -85,3 +85,21 @@ Desde el panel, el recorrido de demostración es **Productos → Entradas → Ve
 La solicitud requiere una venta asociada a un cliente registrado con documento. En desarrollo queda pendiente hasta recibir confirmación fiscal. El comprobante de Ventas es un recibo comercial.
 
 El backend permite conectar un servicio autorizado mediante SIAT_GATEWAY_URL y SIAT_GATEWAY_TOKEN. La API envía un POST JSON con venta, sucursal, cliente, moneda, importes en centavos y líneas. El servicio debe implementar la comunicación oficial, manejar CUIS/CUFD e interpretar la respuesta del SIN. Para confirmar debe devolver status=accepted, cuf y reception_code. Para rechazo definitivo puede devolver status=rejected y message. Debe respetar Idempotency-Key para evitar emitir dos veces la misma venta; se recomienda asignar un servicio o espacio de idempotencia propio a cada instalación. Las solicitudes sin confirmación permanecen pendientes. Antes de emitir comprobantes fiscales se requiere configuración y pruebas con el entorno autorizado.
+
+## Proyecto final · Taller de Sistemas III
+
+- [Arquitectura, C4, seis ADR y contrato](docs/arquitectura/README.md)
+- [Amenazas, ASVS, Top 10 y hallazgos](docs/seguridad/README.md)
+- [ISO/IEC 25010 y pruebas](docs/calidad/README.md)
+- [Cinco agentes y ejecución](agents/README.md)
+- [Evidencia y defensa](evidencia/README.md) y [reflexión](docs/reflexion.md)
+
+### Entorno reproducible para demostración
+
+Con Docker Compose v2, usar una copia local de .env.example. Definir APP_KEY mediante php artisan key:generate --no-interaction, una clave DB_PASSWORD exclusiva para esta instalación y ADMIN_EMAIL y ADMIN_PASSWORD de demostración. No reutilizar credenciales personales. Ejecutar docker compose up --build y abrir el puerto local 8080. El panel aplica migraciones y crea el administrador si no existe. El volumen conserva la base tras docker compose down. Cambiar las variables de inicialización no cambia credenciales de usuarios ya creados.
+
+### Integración
+
+[Calidad](.github/workflows/calidad.yml) se activa en push y pull request. En GitHub configurar la regla de main para exigir pull request, revisión humana y el control obligatorio gate, sin bypass ni force push. En una entrega individual se necesita otro revisor habilitado para una aprobación formal en GitHub. La regla remota se configura en el repositorio y no se activa por incluir YAML.
+
+Se conserva la estructura Laravel. app/ y frontend-app/src/ contienen el código fuente, tests/Feature/ cubre integración, tests/Unit/ lógica aislada y features/ aceptación. No se duplica el backend bajo src/.

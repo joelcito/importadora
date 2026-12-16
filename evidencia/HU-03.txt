@@ -1,0 +1,29 @@
+Caracter�stica: Acceso y administraci�n
+
+  Escenario: Inicio de sesi�n v�lido
+
+  Escenario: Rechazar una contrase�a incorrecta
+
+  Escenario: Consultar productos con permiso
+
+  Escenario: Bloquear una consulta sin sesi�n
+
+  Escenario: Cerrar una sesi�n activa
+    Dado que soy administrador autenticado ... passed in 0.142s
+    Cuando cierro mi sesi�n ... passed in 0.036s
+    Entonces mi sesi�n queda cerrada ... passed in 0.000s
+    Cuando consulto el cat�logo de productos ... passed in 0.034s
+    Entonces se exige iniciar sesi�n ... passed in 0.000s
+
+  Escenario: Intentar cerrar una sesi�n inexistente
+    Dado que no he iniciado sesi�n ... passed in 0.024s
+    Cuando cierro mi sesi�n ... passed in 0.075s
+    Entonces se exige iniciar sesi�n ... passed in 0.000s
+
+  Escenario: Crear un usuario con rol asignado
+
+  Escenario: Rechazar un correo de usuario duplicado
+
+  Escenario: Permitir al vendedor consultar sus operaciones
+
+  Escenario: Denegar al vendedor la administraci�n de roles

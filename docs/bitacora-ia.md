@@ -46,3 +46,7 @@ Se mantuvieron Quasar, Laravel y PostgreSQL por la decisión previa de separar f
 | La historia de protección general decía que las operaciones eran exclusivas de administradores, aunque otros roles tienen permisos propios. | La historia distingue acceso sin sesión, permiso concedido y permiso denegado. |
 | La semilla concentraba los productos de cada tipo en un local y dejaba una sola venta, lo que impedía comparar saldos y reportes de forma representativa. | Se incluyen productos compartidos entre locales, varias ventas y series disponibles y vendidas. |
 | El SQL académico incluía tablas de infraestructura como caché y sesiones. | El DDL documenta el dominio y conserva las claves, restricciones y auditoría de las entidades del negocio. |
+
+## Proyecto final
+
+Codex revisó la consigna y el código, preparó pruebas de privacidad y corrigió el almacenamiento de respuestas. El estudiante autorizó expresamente actualizar paquetes afectados tras recibir el resultado de Composer. Se separaron las pruebas de la instalación tras una carrera al cambiar vendor. Se corrigieron las relaciones repetidas después del rechazo de jscpd. La [evidencia local](../evidencia/README.md) distingue los controles automáticos de la revisión independiente que falta.

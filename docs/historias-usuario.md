@@ -336,3 +336,7 @@ Como administrador, quiero asignar permisos, para limitar las acciones de cada c
 | Estimable | Se asignan 2, 3 o 5 puntos según validaciones, entidades y complejidad. HU-05 tiene 2 puntos y HU-23 tiene 5 por actualizar venta, series y saldo. |
 | Pequeña | Cada historia delimita una capacidad. La consulta de series (HU-21) y la venta serializada (HU-23) se especifican por separado. |
 | Comprobable | Cada historia incluye criterios observables y escenarios trazables. HU-10 comprueba el límite inferior y el rechazo de cantidades inválidas mediante ejemplos. |
+
+## Criterios transversales de la entrega final
+
+HU-01 a HU-03 requieren Cache-Control con no-store en token y consulta de sesión incluso en respuesta 401. Se comprueban con ApiPrivacyTest. Para HU-11 y HU-12 se añade una prueba corta de confirmación de ventas que verifica el total en centavos. La aceptación de cada historia exige resultados asociados al commit y revisión independiente.

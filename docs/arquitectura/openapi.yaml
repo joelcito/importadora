@@ -1,0 +1,2163 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Importadora Click",
+    "version": "1.0.0",
+    "description": "Conservar cookies. Obtener token en csrf y renovarlo después del login. Enviar Accept application/json."
+  },
+  "servers": [
+    {
+      "url": "/api/v1"
+    }
+  ],
+  "paths": {
+    "/csrf": {
+      "get": {
+        "summary": "GET csrf",
+        "security": [],
+        "parameters": [],
+        "responses": {
+          "2XX": {
+            "description": "Operación completada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "token": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "token"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error JSON. 401 sesión, 403 permiso, 404 recurso, 419 CSRF, 422 validación, 429 límite."
+          }
+        }
+      }
+    },
+    "/login": {
+      "post": {
+        "summary": "POST login",
+        "security": [],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-CSRF-TOKEN",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Login"
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": {
+            "description": "Operación completada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error JSON. 401 sesión, 403 permiso, 404 recurso, 419 CSRF, 422 validación, 429 límite."
+          }
+        }
+      }
+    },
+    "/session": {
+      "get": {
+        "summary": "GET session",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "2XX": {
+            "description": "Operación completada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error JSON. 401 sesión, 403 permiso, 404 recurso, 419 CSRF, 422 validación, 429 límite."
+          }
+        }
+      },
+      "delete": {
+        "summary": "DELETE session",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-CSRF-TOKEN",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Operación completada"
+          },
+          "default": {
+            "description": "Error JSON. 401 sesión, 403 permiso, 404 recurso, 419 CSRF, 422 validación, 429 límite."
+          }
+        }
+      }
+    },
+    "/users": {
+      "get": {
+        "summary": "GET users",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "2XX": {
+            "description": "Operación completada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error JSON. 401 sesión, 403 permiso, 404 recurso, 419 CSRF, 422 validación, 429 límite."
+          }
+        }
+      },
+      "post": {
+        "summary": "POST users",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-CSRF-TOKEN",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateUser"
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": {
+            "description": "Operación completada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error JSON. 401 sesión, 403 permiso, 404 recurso, 419 CSRF, 422 validación, 429 límite."
+          }
+        }
+      }
+    },
+    "/users/{user}": {
+      "put": {
+        "summary": "PUT users/{user}",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "user",
+            "schema": {
+              "type": "integer"
+            },
+            "required": true
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-TOKEN",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/users"
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": {
+            "description": "Operación completada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error JSON. 401 sesión, 403 permiso, 404 recurso, 419 CSRF, 422 validación, 429 límite."
+          }
+        }
+      },
+      "patch": {
+        "summary": "PATCH users/{user}",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "user",
+            "schema": {
+              "type": "integer"
+            },
+            "required": true
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-TOKEN",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/users"
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": {
+            "description": "Operación completada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error JSON. 401 sesión, 403 permiso, 404 recurso, 419 CSRF, 422 validación, 429 límite."
+          }
+        }
+      },
+      "delete": {
+        "summary": "DELETE users/{user}",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "user",
+            "schema": {
+              "type": "integer"
+            },
+            "required": true
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-TOKEN",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Operación completada"
+          },
+          "default": {
+            "description": "Error JSON. 401 sesión, 403 permiso, 404 recurso, 419 CSRF, 422 validación, 429 límite."
+          }
+        }
+      }
+    },
+    "/users/{user}/restore": {
+      "patch": {
+        "summary": "PATCH users/{user}/restore",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "user",
+            "schema": {
+              "type": "integer"
+            },
+            "required": true
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-TOKEN",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Operación completada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error JSON. 401 sesión, 403 permiso, 404 recurso, 419 CSRF, 422 validación, 429 límite."
+          }
+        }
+      }
+    },
+    "/roles": {
+      "get": {
+        "summary": "GET roles",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "2XX": {
+            "description": "Operación completada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error JSON. 401 sesión, 403 permiso, 404 recurso, 419 CSRF, 422 validación, 429 límite."
+          }
+        }
+      },
+      "post": {
+        "summary": "POST roles",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-CSRF-TOKEN",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/roles"
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": {
+            "description": "Operación completada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error JSON. 401 sesión, 403 permiso, 404 recurso, 419 CSRF, 422 validación, 429 límite."
+          }
+        }
+      }
+    },
+    "/roles/{role}": {
+      "put": {
+        "summary": "PUT roles/{role}",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "role",
+            "schema": {
+              "type": "integer"
+            },
+            "required": true
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-TOKEN",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/roles"
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": {
+            "description": "Operación completada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error JSON. 401 sesión, 403 permiso, 404 recurso, 419 CSRF, 422 validación, 429 límite."
+          }
+        }
+      },
+      "patch": {
+        "summary": "PATCH roles/{role}",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "role",
+            "schema": {
+              "type": "integer"
+            },
+            "required": true
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-TOKEN",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/roles"
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": {
+            "description": "Operación completada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error JSON. 401 sesión, 403 permiso, 404 recurso, 419 CSRF, 422 validación, 429 límite."
+          }
+        }
+      },
+      "delete": {
+        "summary": "DELETE roles/{role}",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "role",
+            "schema": {
+              "type": "integer"
+            },
+            "required": true
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-TOKEN",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Operación completada"
+          },
+          "default": {
+            "description": "Error JSON. 401 sesión, 403 permiso, 404 recurso, 419 CSRF, 422 validación, 429 límite."
+          }
+        }
+      }
+    },
+    "/roles/{role}/restore": {
+      "patch": {
+        "summary": "PATCH roles/{role}/restore",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "role",
+            "schema": {
+              "type": "integer"
+            },
+            "required": true
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-TOKEN",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Operación completada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error JSON. 401 sesión, 403 permiso, 404 recurso, 419 CSRF, 422 validación, 429 límite."
+          }
+        }
+      }
+    },
+    "/products": {
+      "get": {
+        "summary": "GET products",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "2XX": {
+            "description": "Operación completada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error JSON. 401 sesión, 403 permiso, 404 recurso, 419 CSRF, 422 validación, 429 límite."
+          }
+        }
+      },
+      "post": {
+        "summary": "POST products",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-CSRF-TOKEN",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/products"
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": {
+            "description": "Operación completada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error JSON. 401 sesión, 403 permiso, 404 recurso, 419 CSRF, 422 validación, 429 límite."
+          }
+        }
+      }
+    },
+    "/products/{product}": {
+      "put": {
+        "summary": "PUT products/{product}",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "product",
+            "schema": {
+              "type": "integer"
+            },
+            "required": true
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-TOKEN",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/products"
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": {
+            "description": "Operación completada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error JSON. 401 sesión, 403 permiso, 404 recurso, 419 CSRF, 422 validación, 429 límite."
+          }
+        }
+      },
+      "patch": {
+        "summary": "PATCH products/{product}",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "product",
+            "schema": {
+              "type": "integer"
+            },
+            "required": true
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-TOKEN",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/products"
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": {
+            "description": "Operación completada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error JSON. 401 sesión, 403 permiso, 404 recurso, 419 CSRF, 422 validación, 429 límite."
+          }
+        }
+      },
+      "delete": {
+        "summary": "DELETE products/{product}",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "product",
+            "schema": {
+              "type": "integer"
+            },
+            "required": true
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-TOKEN",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Operación completada"
+          },
+          "default": {
+            "description": "Error JSON. 401 sesión, 403 permiso, 404 recurso, 419 CSRF, 422 validación, 429 límite."
+          }
+        }
+      }
+    },
+    "/products/{product}/restore": {
+      "patch": {
+        "summary": "PATCH products/{product}/restore",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "product",
+            "schema": {
+              "type": "integer"
+            },
+            "required": true
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-TOKEN",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Operación completada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error JSON. 401 sesión, 403 permiso, 404 recurso, 419 CSRF, 422 validación, 429 límite."
+          }
+        }
+      }
+    },
+    "/branches": {
+      "get": {
+        "summary": "GET branches",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "2XX": {
+            "description": "Operación completada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error JSON. 401 sesión, 403 permiso, 404 recurso, 419 CSRF, 422 validación, 429 límite."
+          }
+        }
+      },
+      "post": {
+        "summary": "POST branches",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-CSRF-TOKEN",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/branches"
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": {
+            "description": "Operación completada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error JSON. 401 sesión, 403 permiso, 404 recurso, 419 CSRF, 422 validación, 429 límite."
+          }
+        }
+      }
+    },
+    "/branches/{id}": {
+      "patch": {
+        "summary": "PATCH branches/{id}",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "integer"
+            },
+            "required": true
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-TOKEN",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/branches"
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": {
+            "description": "Operación completada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error JSON. 401 sesión, 403 permiso, 404 recurso, 419 CSRF, 422 validación, 429 límite."
+          }
+        }
+      },
+      "delete": {
+        "summary": "DELETE branches/{id}",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "integer"
+            },
+            "required": true
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-TOKEN",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Operación completada"
+          },
+          "default": {
+            "description": "Error JSON. 401 sesión, 403 permiso, 404 recurso, 419 CSRF, 422 validación, 429 límite."
+          }
+        }
+      }
+    },
+    "/branches/{id}/restore": {
+      "patch": {
+        "summary": "PATCH branches/{id}/restore",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "integer"
+            },
+            "required": true
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-TOKEN",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Operación completada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error JSON. 401 sesión, 403 permiso, 404 recurso, 419 CSRF, 422 validación, 429 límite."
+          }
+        }
+      }
+    },
+    "/categories": {
+      "get": {
+        "summary": "GET categories",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "2XX": {
+            "description": "Operación completada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error JSON. 401 sesión, 403 permiso, 404 recurso, 419 CSRF, 422 validación, 429 límite."
+          }
+        }
+      },
+      "post": {
+        "summary": "POST categories",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-CSRF-TOKEN",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/categories"
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": {
+            "description": "Operación completada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error JSON. 401 sesión, 403 permiso, 404 recurso, 419 CSRF, 422 validación, 429 límite."
+          }
+        }
+      }
+    },
+    "/categories/{id}": {
+      "patch": {
+        "summary": "PATCH categories/{id}",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "integer"
+            },
+            "required": true
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-TOKEN",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/categories"
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": {
+            "description": "Operación completada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error JSON. 401 sesión, 403 permiso, 404 recurso, 419 CSRF, 422 validación, 429 límite."
+          }
+        }
+      },
+      "delete": {
+        "summary": "DELETE categories/{id}",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "integer"
+            },
+            "required": true
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-TOKEN",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Operación completada"
+          },
+          "default": {
+            "description": "Error JSON. 401 sesión, 403 permiso, 404 recurso, 419 CSRF, 422 validación, 429 límite."
+          }
+        }
+      }
+    },
+    "/categories/{id}/restore": {
+      "patch": {
+        "summary": "PATCH categories/{id}/restore",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "integer"
+            },
+            "required": true
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-TOKEN",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Operación completada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error JSON. 401 sesión, 403 permiso, 404 recurso, 419 CSRF, 422 validación, 429 límite."
+          }
+        }
+      }
+    },
+    "/customers": {
+      "get": {
+        "summary": "GET customers",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "2XX": {
+            "description": "Operación completada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error JSON. 401 sesión, 403 permiso, 404 recurso, 419 CSRF, 422 validación, 429 límite."
+          }
+        }
+      },
+      "post": {
+        "summary": "POST customers",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-CSRF-TOKEN",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/customers"
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": {
+            "description": "Operación completada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error JSON. 401 sesión, 403 permiso, 404 recurso, 419 CSRF, 422 validación, 429 límite."
+          }
+        }
+      }
+    },
+    "/customers/{id}": {
+      "patch": {
+        "summary": "PATCH customers/{id}",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "integer"
+            },
+            "required": true
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-TOKEN",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/customers"
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": {
+            "description": "Operación completada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error JSON. 401 sesión, 403 permiso, 404 recurso, 419 CSRF, 422 validación, 429 límite."
+          }
+        }
+      },
+      "delete": {
+        "summary": "DELETE customers/{id}",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "integer"
+            },
+            "required": true
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-TOKEN",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Operación completada"
+          },
+          "default": {
+            "description": "Error JSON. 401 sesión, 403 permiso, 404 recurso, 419 CSRF, 422 validación, 429 límite."
+          }
+        }
+      }
+    },
+    "/customers/{id}/restore": {
+      "patch": {
+        "summary": "PATCH customers/{id}/restore",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "integer"
+            },
+            "required": true
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-TOKEN",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Operación completada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error JSON. 401 sesión, 403 permiso, 404 recurso, 419 CSRF, 422 validación, 429 límite."
+          }
+        }
+      }
+    },
+    "/stock-entries": {
+      "get": {
+        "summary": "GET stock-entries",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "2XX": {
+            "description": "Operación completada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error JSON. 401 sesión, 403 permiso, 404 recurso, 419 CSRF, 422 validación, 429 límite."
+          }
+        }
+      },
+      "post": {
+        "summary": "POST stock-entries",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-CSRF-TOKEN",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Entry"
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": {
+            "description": "Operación completada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error JSON. 401 sesión, 403 permiso, 404 recurso, 419 CSRF, 422 validación, 429 límite."
+          }
+        }
+      }
+    },
+    "/sales": {
+      "get": {
+        "summary": "GET sales",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "2XX": {
+            "description": "Operación completada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error JSON. 401 sesión, 403 permiso, 404 recurso, 419 CSRF, 422 validación, 429 límite."
+          }
+        }
+      },
+      "post": {
+        "summary": "POST sales",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-CSRF-TOKEN",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Sale"
+              }
+            }
+          }
+        },
+        "responses": {
+          "2XX": {
+            "description": "Operación completada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error JSON. 401 sesión, 403 permiso, 404 recurso, 419 CSRF, 422 validación, 429 límite."
+          }
+        }
+      }
+    },
+    "/sales/{sale}": {
+      "get": {
+        "summary": "GET sales/{sale}",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sale",
+            "schema": {
+              "type": "integer"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Operación completada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error JSON. 401 sesión, 403 permiso, 404 recurso, 419 CSRF, 422 validación, 429 límite."
+          }
+        }
+      }
+    },
+    "/invoices": {
+      "get": {
+        "summary": "GET invoices",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "2XX": {
+            "description": "Operación completada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error JSON. 401 sesión, 403 permiso, 404 recurso, 419 CSRF, 422 validación, 429 límite."
+          }
+        }
+      }
+    },
+    "/series": {
+      "get": {
+        "summary": "GET series",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "2XX": {
+            "description": "Operación completada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error JSON. 401 sesión, 403 permiso, 404 recurso, 419 CSRF, 422 validación, 429 límite."
+          }
+        }
+      }
+    },
+    "/inventory": {
+      "get": {
+        "summary": "GET inventory",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "2XX": {
+            "description": "Operación completada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error JSON. 401 sesión, 403 permiso, 404 recurso, 419 CSRF, 422 validación, 429 límite."
+          }
+        }
+      }
+    },
+    "/inventory/{product}": {
+      "get": {
+        "summary": "GET inventory/{product}",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "product",
+            "schema": {
+              "type": "integer"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Operación completada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error JSON. 401 sesión, 403 permiso, 404 recurso, 419 CSRF, 422 validación, 429 límite."
+          }
+        }
+      }
+    },
+    "/reports": {
+      "get": {
+        "summary": "GET reports",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "2XX": {
+            "description": "Operación completada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error JSON. 401 sesión, 403 permiso, 404 recurso, 419 CSRF, 422 validación, 429 límite."
+          }
+        }
+      }
+    },
+    "/sales/{sale}/receipt": {
+      "post": {
+        "summary": "POST sales/{sale}/receipt",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sale",
+            "schema": {
+              "type": "integer"
+            },
+            "required": true
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-TOKEN",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Operación completada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error JSON. 401 sesión, 403 permiso, 404 recurso, 419 CSRF, 422 validación, 429 límite."
+          }
+        }
+      }
+    },
+    "/sales/{sale}/invoice": {
+      "get": {
+        "summary": "GET sales/{sale}/invoice",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sale",
+            "schema": {
+              "type": "integer"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Operación completada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error JSON. 401 sesión, 403 permiso, 404 recurso, 419 CSRF, 422 validación, 429 límite."
+          }
+        }
+      },
+      "post": {
+        "summary": "POST sales/{sale}/invoice",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sale",
+            "schema": {
+              "type": "integer"
+            },
+            "required": true
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-TOKEN",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Operación completada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error JSON. 401 sesión, 403 permiso, 404 recurso, 419 CSRF, 422 validación, 429 límite."
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Login": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
+          "password": {
+            "type": "string",
+            "format": "password"
+          }
+        },
+        "required": [
+          "email",
+          "password"
+        ]
+      },
+      "users": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string"
+          },
+          "role_id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "name",
+          "email",
+          "role_id"
+        ]
+      },
+      "CreateUser": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string"
+          },
+          "role_id": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "name",
+          "email",
+          "role_id",
+          "password"
+        ]
+      },
+      "roles": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "permissions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "products": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "sku": {
+            "type": "string"
+          },
+          "minimum_stock": {
+            "type": "integer"
+          },
+          "price_cents": {
+            "type": "integer"
+          },
+          "category_id": {
+            "type": "integer"
+          },
+          "requires_serial": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "name",
+          "sku",
+          "minimum_stock",
+          "price_cents"
+        ]
+      },
+      "branches": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "code"
+        ]
+      },
+      "categories": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "customers": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "document": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "Entry": {
+        "type": "object",
+        "properties": {
+          "quantity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000
+          },
+          "product_id": {
+            "type": "integer"
+          },
+          "branch_id": {
+            "type": "integer"
+          },
+          "serials": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "quantity",
+          "product_id"
+        ]
+      },
+      "Sale": {
+        "type": "object",
+        "properties": {
+          "branch_id": {
+            "type": "integer"
+          },
+          "customer_id": {
+            "type": "integer"
+          },
+          "customer": {
+            "type": "string"
+          },
+          "lines": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 50,
+            "items": {
+              "type": "object",
+              "properties": {
+                "quantity": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100000
+                },
+                "product_id": {
+                  "type": "integer"
+                },
+                "serial_unit_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "required": [
+                "quantity",
+                "product_id"
+              ]
+            }
+          }
+        },
+        "required": [
+          "lines"
+        ]
+      }
+    },
+    "securitySchemes": {
+      "session": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "laravel-session"
+      }
+    },
+    "responses": {
+      "Error401": {
+        "description": "Sesión requerida"
+      },
+      "Error403": {
+        "description": "Sin permiso"
+      },
+      "Error419": {
+        "description": "CSRF inválido"
+      },
+      "Error422": {
+        "description": "Validación fallida"
+      },
+      "Error429": {
+        "description": "Límite de solicitudes"
+      }
+    }
+  }
+}

@@ -104,3 +104,7 @@ Incluye los módulos del PRD presentado. Las entradas se registran directamente 
 | Pérdida de registros operativos | Baja | Alto | Definir respaldos y comprobar una restauración antes de producción. |
 
 La [trazabilidad](trazabilidad.md) enlaza las historias con las pruebas. Los scripts SQL se verifican en PostgreSQL y el flujo fiscal en pruebas con un servicio simulado.
+
+## Criterios técnicos de la entrega final
+
+Las respuestas de API deben prohibir almacenamiento HTTP, incluso en fallos de sesión. Las revisiones deben identificar la versión evaluada y preservar la separación entre autor y aprobador. La [matriz de calidad](calidad/README.md) define el control de integración. La medición corta de ventas complementa RNF-15. Los cambios en privacidad y relaciones de Eloquent no alteran entidades ni cardinalidades.

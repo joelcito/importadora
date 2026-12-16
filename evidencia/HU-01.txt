@@ -1,0 +1,27 @@
+Caracter�stica: Acceso y administraci�n
+
+  Escenario: Inicio de sesi�n v�lido
+    Dado que no he iniciado sesi�n ... passed in 0.024s
+    Cuando inicio sesi�n como administrador ... passed in 0.165s
+    Entonces accedo al panel con el rol Administrador ... passed in 0.000s
+
+  Escenario: Rechazar una contrase�a incorrecta
+    Dado que no he iniciado sesi�n ... passed in 0.022s
+    Cuando intento iniciar sesi�n con contrase�a incorrecta ... passed in 0.322s
+    Entonces se rechazan las credenciales ... passed in 0.000s
+
+  Escenario: Consultar productos con permiso
+
+  Escenario: Bloquear una consulta sin sesi�n
+
+  Escenario: Cerrar una sesi�n activa
+
+  Escenario: Intentar cerrar una sesi�n inexistente
+
+  Escenario: Crear un usuario con rol asignado
+
+  Escenario: Rechazar un correo de usuario duplicado
+
+  Escenario: Permitir al vendedor consultar sus operaciones
+
+  Escenario: Denegar al vendedor la administraci�n de roles
