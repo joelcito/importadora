@@ -17,4 +17,13 @@ class ApiPrivacyTest extends TestCase
         $response = $this->getJson('/api/v1/session')->assertUnauthorized();
         $this->assertTrue($response->headers->hasCacheControlDirective('no-store'));
     }
+
+    public function test_foreign_origin_cannot_read_token_or_frame_the_api(): void
+    {
+        $this->withHeader('Origin', 'https://external.example')->getJson('/api/v1/csrf')
+            ->assertOk()
+            ->assertHeaderMissing('Access-Control-Allow-Origin')
+            ->assertHeader('X-Frame-Options', 'DENY')
+            ->assertHeader('X-Content-Type-Options', 'nosniff');
+    }
 }

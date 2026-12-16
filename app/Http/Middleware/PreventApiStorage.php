@@ -12,9 +12,12 @@ class PreventApiStorage
     {
         $response = $next($request);
 
-        if ($request->is('api/*')) {
+        $response->headers->set('X-Content-Type-Options', 'nosniff');
+        $response->headers->set('X-Frame-Options', 'DENY');
+
+        if ($request->is('api/*', 'up')) {
             $response->headers->set('Cache-Control', 'private, no-store');
-            $response->headers->set('X-Content-Type-Options', 'nosniff');
+            $response->headers->set('Content-Security-Policy', "default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'");
         }
 
         return $response;
